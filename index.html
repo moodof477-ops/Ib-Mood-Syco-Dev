@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB MOOD SYCO — by development deploy</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+    :root {
+      --cyan: #00f5d4;
+      --violet: #8b5cf6;
+      --amber: #f59e0b;
+      --termux-green: #22c55e;
+      --bg-deep: #050814;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Fixed Live 3D Background Canvas */
+    #bg-3d-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Animated cyber grid overlay */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 245, 212, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 90%);
+      animation: gridPulse 14s linear infinite;
+    }
+
+    @keyframes gridPulse {
+      0% { transform: perspective(900px) rotateX(12deg) translateY(0px); }
+      50% { transform: perspective(900px) rotateX(12deg) translateY(24px); }
+      100% { transform: perspective(900px) rotateX(12deg) translateY(0px); }
+    }
+
+    /* Glassmorphic 3D Cards */
+    .glass-3d {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(8, 13, 28, 0.88));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 245, 212, 0.18);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+    }
+
+    .glass-3d:hover {
+      border-color: rgba(0, 245, 212, 0.42);
+      box-shadow:
+        0 26px 60px rgba(0, 245, 212, 0.12),
+        0 12px 30px rgba(139, 92, 246, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .neon-text-cyan {
+      text-shadow: 0 0 14px rgba(0, 245, 212, 0.55), 0 0 32px rgba(0, 245, 212, 0.25);
+    }
+
+    .neon-text-violet {
+      text-shadow: 0 0 14px rgba(139, 92, 246, 0.65), 0 0 34px rgba(139, 92, 246, 0.25);
+    }
+
+    .btn-deploy-3d {
+      background: linear-gradient(135deg, #00f5d4 0%, #3b82f6 50%, #8b5cf6 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 4s ease infinite;
+      box-shadow: 0 10px 30px rgba(0, 245, 212, 0.35), 0 0 0 1px rgba(255,255,255,0.2) inset;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-deploy-3d:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 16px 40px rgba(0, 245, 212, 0.5), 0 0 24px rgba(139, 92, 246, 0.45);
+    }
+
+    .btn-deploy-3d:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 3D Loader Ring */
+    .loader-orbit {
+      width: 170px;
+      height: 170px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: float3d 3.2s ease-in-out infinite;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+    }
+
+    .orbit-ring-1 {
+      border-top-color: #00f5d4;
+      border-right-color: rgba(0, 245, 212, 0.3);
+      animation: spin3dA 2.2s linear infinite;
+      box-shadow: 0 0 24px rgba(0, 245, 212, 0.4);
+    }
+
+    .orbit-ring-2 {
+      inset: 14px;
+      border-bottom-color: #8b5cf6;
+      border-left-color: rgba(139, 92, 246, 0.35);
+      animation: spin3dB 1.7s linear infinite;
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.4);
+    }
+
+    .orbit-ring-3 {
+      inset: 28px;
+      border-top-color: #22c55e;
+      border-left-color: rgba(34, 197, 94, 0.25);
+      animation: spin3dC 2.8s linear infinite;
+    }
+
+    @keyframes spin3dA {
+      0% { transform: rotateX(60deg) rotateY(15deg) rotateZ(0deg); }
+      100% { transform: rotateX(60deg) rotateY(15deg) rotateZ(360deg); }
+    }
+
+    @keyframes spin3dB {
+      0% { transform: rotateX(-55deg) rotateY(35deg) rotateZ(360deg); }
+      100% { transform: rotateX(-55deg) rotateY(35deg) rotateZ(0deg); }
+    }
+
+    @keyframes spin3dC {
+      0% { transform: rotateX(25deg) rotateY(-60deg) rotateZ(0deg); }
+      100% { transform: rotateX(25deg) rotateY(-60deg) rotateZ(360deg); }
+    }
+
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Termux Terminal Window */
+    .termux-window {
+      background: rgba(5, 9, 14, 0.94);
+      border: 1px solid rgba(34, 197, 94, 0.38);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(34, 197, 94, 0.12);
+    }
+
+    .termux-scanlines {
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(34, 197, 94, 0.03) 0px,
+        rgba(34, 197, 94, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: #22c55e;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 245, 212, 0.32); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0, 245, 212, 0.55); }
+
+    /* Dropzone active state */
+    .dropzone-active {
+      border-color: #00f5d4 !important;
+      background: rgba(0, 245, 212, 0.1) !important;
+      transform: scale(1.01);
+    }
+
+    /* Maintenance pulsing badge */
+    @keyframes maintPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+    .maint-pulse { animation: maintPulse 1.8s infinite; }
+
+    /* Transition for loader fade out */
+    #loading-screen {
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    #loading-screen.hidden-loader {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-400/30 selection:text-teal-100">
+
+  <!-- Live 3D Animated Background -->
+  <canvas id="bg-3d-canvas"></canvas>
+  <div class="cyber-grid"></div>
+
+  <!-- ========================================================= -->
+  <!-- 0 - 100% 3D LOADING SCREEN: IB MOOD SYCO by development deploy -->
+  <!-- ========================================================= -->
+  <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050814]/92 backdrop-blur-md px-6 text-center">
+    <div class="loader-orbit mb-8 flex items-center justify-center">
+      <div class="orbit-ring orbit-ring-1"></div>
+      <div class="orbit-ring orbit-ring-2"></div>
+      <div class="orbit-ring orbit-ring-3"></div>
+      <div class="relative z-10 flex flex-col items-center">
+        <span id="loader-percent" class="font-mono-code text-4xl font-extrabold text-teal-300 neon-text-cyan">0%</span>
+        <span class="text-[10px] tracking-[0.28em] uppercase text-slate-400 mt-1">3D ENGINE</span>
+      </div>
+    </div>
+
+    <div class="space-y-2 mb-7">
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-[0.16em] text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-cyan-200 to-violet-400 neon-text-cyan">
+        IB MOOD SYCO
+      </h1>
+      <p class="font-mono-code text-xs sm:text-sm tracking-[0.32em] uppercase text-violet-300 neon-text-violet">
+        by development deploy
+      </p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full max-w-md bg-slate-900/90 border border-teal-400/30 rounded-full h-3 overflow-hidden shadow-inner mb-3">
+      <div id="loader-bar" class="h-full w-0 bg-gradient-to-r from-teal-400 via-cyan-400 to-violet-500 rounded-full transition-all duration-75 shadow-[0_0_20px_rgba(0,245,212,0.8)]"></div>
+    </div>
+
+    <div class="flex items-center justify-between w-full max-w-md text-xs font-mono-code text-slate-400 mb-6">
+      <span id="loader-status">Initializing 3D WebGL shaders...</span>
+      <span id="loader-step" class="text-teal-300">0 / 100</span>
+    </div>
+
+    <button id="skip-loader-btn" type="button" class="text-xs font-mono-code text-slate-400 hover:text-teal-300 border border-slate-700/80 hover:border-teal-400/50 px-4 py-1.5 rounded-full transition">
+      Skip Boot &rarr;
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN 3D APPLICATION SHELL -->
+  <!-- ========================================================= -->
+  <div id="app-shell" class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-teal-400/15 bg-[#050814]/75 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400/25 to-violet-500/30 border border-teal-400/40 flex items-center justify-center shadow-[0_0_18px_rgba(0,245,212,0.25)] shrink-0">
+            <i data-lucide="cpu" class="w-5 h-5 text-teal-300"></i>
+          </div>
+          <div class="truncate">
+            <div class="text-sm sm:text-base font-black tracking-wider text-white leading-tight truncate">
+              IB MOOD SYCO
+            </div>
+            <div class="text-[10px] font-mono-code tracking-widest uppercase text-teal-300/90 truncate">
+              by development deploy
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1.5 bg-slate-900/75 p-1 rounded-xl border border-slate-700/60">
+          <button type="button" data-tab="studio" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition bg-teal-400/20 text-teal-200 border border-teal-400/40">
+            <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Deploy Studio
+          </button>
+          <button type="button" data-tab="terminal" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition text-slate-300 hover:text-white border border-transparent">
+            <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Termux Shell
+          </button>
+          <button type="button" data-tab="routing" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition text-slate-300 hover:text-white border border-transparent">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> 404 Route Guard
+          </button>
+          <button type="button" data-tab="maintenance" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition text-slate-300 hover:text-white border border-transparent">
+            <i data-lucide="wrench" class="w-3.5 h-3.5"></i> Update &amp; Maintenance
+          </button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="header-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="header-status-text">READY</span>
+          </span>
+          <button id="open-preview-header-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-500/20 hover:bg-violet-500/35 text-violet-200 border border-violet-400/40 flex items-center gap-1.5 transition">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Live Site</span>
+          </button>
+          <button id="replay-loader-btn" type="button" title="Replay 0-100% 3D Intro" class="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 hover:text-teal-300 border border-slate-700 transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+          <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg bg-slate-800/80 text-slate-200 border border-slate-700">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobile-nav" class="hidden md:hidden border-t border-slate-800 bg-[#050814]/95 px-4 py-3 grid grid-cols-2 gap-2">
+        <button type="button" data-tab="studio" class="nav-tab-btn-mobile px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 bg-teal-400/20 text-teal-200 border border-teal-400/40">
+          <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Deploy Studio
+        </button>
+        <button type="button" data-tab="terminal" class="nav-tab-btn-mobile px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 bg-slate-900 text-slate-300 border border-slate-700">
+          <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Termux Shell
+        </button>
+        <button type="button" data-tab="routing" class="nav-tab-btn-mobile px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 bg-slate-900 text-slate-300 border border-slate-700">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> 404 Route Guard
+        </button>
+        <button type="button" data-tab="maintenance" class="nav-tab-btn-mobile px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 bg-slate-900 text-slate-300 border border-slate-700">
+          <i data-lucide="wrench" class="w-3.5 h-3.5"></i> Maintenance
+        </button>
+      </div>
+    </header>
+
+    <!-- Maintenance Active Global Alert Banner -->
+    <div id="global-maint-banner" class="hidden bg-amber-500/15 border-b border-amber-400/40 px-4 py-2 text-center text-xs font-mono-code text-amber-200 flex items-center justify-center gap-2 flex-wrap">
+      <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
+      <span><strong>MAINTENANCE MODE ACTIVE:</strong> Visitors currently see the 3D Maintenance Screen while you update your website.</span>
+      <button id="banner-goto-maint-btn" type="button" class="underline text-amber-300 hover:text-white font-semibold ml-1">Manage</button>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+      <!-- ===================================================== -->
+      <!-- VIEW 1: DEPLOY STUDIO (UPLOAD, CODE VIEWER, DEPLOY)   -->
+      <!-- ===================================================== -->
+      <section id="view-studio" class="space-y-6">
+        <!-- Hero Stats Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="glass-3d tilt-card rounded-2xl p-4">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>Uploaded Files</span>
+              <i data-lucide="files" class="w-4 h-4 text-teal-400"></i>
+            </div>
+            <div id="stat-file-count" class="text-2xl font-extrabold text-white font-mono-code">3</div>
+            <div class="text-[11px] text-teal-300/80 mt-0.5">Multi-language ready</div>
+          </div>
+          <div class="glass-3d tilt-card rounded-2xl p-4">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>Detected Languages</span>
+              <i data-lucide="code-2" class="w-4 h-4 text-violet-400"></i>
+            </div>
+            <div id="stat-lang-count" class="text-2xl font-extrabold text-white font-mono-code">3</div>
+            <div id="stat-lang-list" class="text-[11px] text-violet-300/80 mt-0.5 truncate">HTML, Python, Java</div>
+          </div>
+          <div class="glass-3d tilt-card rounded-2xl p-4">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>404 Auto-Fix Guard</span>
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+            </div>
+            <div id="stat-404-state" class="text-2xl font-extrabold text-emerald-300 font-mono-code">ACTIVE</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Zero broken routes</div>
+          </div>
+          <div class="glass-3d tilt-card rounded-2xl p-4">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>Deployment Release</span>
+              <i data-lucide="rocket" class="w-4 h-4 text-cyan-400"></i>
+            </div>
+            <div id="stat-version" class="text-2xl font-extrabold text-cyan-300 font-mono-code">v1.0.0</div>
+            <div id="stat-deploy-state" class="text-[11px] text-slate-400 mt-0.5">Ready to deploy</div>
+          </div>
+        </div>
+
+        <!-- Upload + Code Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- Left Column: Upload Zone & Website Naming -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- File Upload Card -->
+            <div class="glass-3d tilt-card rounded-2xl p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                  <i data-lucide="folder-up" class="w-5 h-5 text-teal-400"></i>
+                  Upload Your Coding Files
+                </h2>
+                <span class="text-[10px] font-mono-code px-2 py-0.5 rounded-full bg-teal-400/15 text-teal-300 border border-teal-400/30">18+ LANGUAGES</span>
+              </div>
+
+              <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                Drop or select files in <strong>HTML, CSS, JavaScript, Python, Java, C++, C#, PHP, Go, Rust, Ruby, TypeScript, SQL, JSON, Shell</strong> and more. All code appears instantly in the inspector.
+              </p>
+
+              <!-- Drag & Drop Area -->
+              <label id="drop-zone" for="code-file-input" class="block cursor-pointer rounded-2xl border-2 border-dashed border-teal-400/35 hover:border-teal-400/75 bg-slate-900/55 p-6 text-center transition">
+                <input id="code-file-input" type="file" multiple class="hidden" accept=".html,.htm,.css,.js,.mjs,.ts,.tsx,.jsx,.py,.java,.cpp,.c,.h,.cs,.php,.go,.rs,.rb,.sql,.json,.sh,.yml,.yaml,.md,.txt,.xml" />
+                <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-teal-400/20 to-violet-500/25 border border-teal-400/40 flex items-center justify-center">
+                  <i data-lucide="upload-cloud" class="w-6 h-6 text-teal-300"></i>
+                </div>
+                <div class="text-sm font-semibold text-white">Click to browse or drag files here</div>
+                <div class="text-[11px] font-mono-code text-slate-400 mt-1">.html .py .java .js .css .cpp .php .go .rs .ts</div>
+              </label>
+
+              <!-- Quick Sample Bundles & New File Button -->
+              <div class="mt-4 pt-4 border-t border-slate-800/90">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Quick Load Starter Code</span>
+                  <button id="add-new-file-btn" type="button" class="text-xs font-semibold text-teal-300 hover:text-teal-200 flex items-center gap-1">
+                    <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Create File
+                  </button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-sample="html" class="sample-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-400/30 transition">+ index.html</button>
+                  <button type="button" data-sample="python" class="sample-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-400/30 transition">+ app.py</button>
+                  <button type="button" data-sample="java" class="sample-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-400/30 transition">+ Server.java</button>
+                  <button type="button" data-sample="cpp" class="sample-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-400/30 transition">+ engine.cpp</button>
+                  <button type="button" data-sample="rust" class="sample-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition">+ main.rs</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Website Naming & Deploy CTA Card -->
+            <div class="glass-3d tilt-card rounded-2xl p-5 sm:p-6">
+              <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 mb-3">
+                <i data-lucide="rocket" class="w-5 h-5 text-violet-400"></i>
+                Deploy Your Website
+              </h2>
+
+              <div class="space-y-4">
+                <div>
+                  <label for="site-name-input" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Custom Website Name
+                  </label>
+                  <div class="relative">
+                    <input id="site-name-input" type="text" value="ib-mood-syco-live" placeholder="e.g. my-3d-portfolio"
+                      class="w-full rounded-xl bg-slate-950/85 border border-teal-400/35 focus:border-teal-400 focus:ring-2 focus:ring-teal-400/25 px-3.5 py-2.5 text-sm font-mono-code text-white outline-none transition" />
+                  </div>
+                  <div class="mt-2 flex items-center justify-between text-[11px] font-mono-code bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800">
+                    <span class="text-slate-400 truncate">URL: <span id="live-url-preview" class="text-teal-300">https://ib-mood-syco-live.ibmoodsyco.deploy</span></span>
+                    <button id="copy-url-btn" type="button" class="text-slate-400 hover:text-teal-300 ml-2 shrink-0" title="Copy URL">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Quick Toggles -->
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <label class="flex items-center gap-2 bg-slate-900/75 border border-slate-800 rounded-xl px-3 py-2 cursor-pointer">
+                    <input id="studio-404-checkbox" type="checkbox" checked class="accent-teal-400 w-3.5 h-3.5" />
+                    <span class="text-slate-200">Auto-Fix 404</span>
+                  </label>
+                  <label class="flex items-center gap-2 bg-slate-900/75 border border-slate-800 rounded-xl px-3 py-2 cursor-pointer">
+                    <input id="studio-ssl-checkbox" type="checkbox" checked class="accent-violet-400 w-3.5 h-3.5" />
+                    <span class="text-slate-200">HTTPS + 3D CDN</span>
+                  </label>
+                </div>
+
+                <button id="deploy-now-btn" type="button" class="btn-deploy-3d w-full py-3.5 px-5 rounded-xl text-slate-950 font-black text-sm tracking-wider uppercase flex items-center justify-center gap-2">
+                  <i data-lucide="terminal" class="w-4 h-4"></i>
+                  Deploy Your Website
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Multi-Language Code Inspector & Editor -->
+          <div class="lg:col-span-7 flex flex-col glass-3d rounded-2xl overflow-hidden min-h-[500px]">
+            <!-- File Tabs Header -->
+            <div class="bg-slate-950/85 border-b border-slate-800 px-4 py-3 flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                <span class="text-xs font-mono-code text-slate-400 ml-2">CODE WORKSPACE</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="clear-files-btn" type="button" class="text-[11px] font-mono-code text-rose-300/80 hover:text-rose-300 px-2 py-1 rounded hover:bg-rose-500/10 transition">
+                  Clear All
+                </button>
+              </div>
+            </div>
+
+            <!-- File List Strip -->
+            <div id="file-tabs-bar" class="flex items-center gap-1.5 overflow-x-auto px-3 py-2 bg-slate-900/75 border-b border-slate-800/90">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Active File Metadata Bar -->
+            <div class="px-4 py-2 bg-slate-900/45 border-b border-slate-800/70 flex items-center justify-between text-xs font-mono-code">
+              <div class="flex items-center gap-2 truncate">
+                <span id="active-file-lang" class="px-2 py-0.5 rounded bg-teal-400/15 text-teal-300 border border-teal-400/30 text-[10px]">HTML</span>
+                <span id="active-file-name" class="text-slate-200 font-semibold truncate">index.html</span>
+                <span id="active-file-size" class="text-slate-500 text-[11px]">1.2 KB</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="save-code-edit-btn" type="button" class="px-2.5 py-1 rounded-md bg-teal-500/20 hover:bg-teal-500/35 text-teal-200 border border-teal-400/30 text-[11px] transition">
+                  Save Changes
+                </button>
+                <button id="delete-active-file-btn" type="button" class="p-1 rounded-md text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Delete File">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Code Editor Textarea -->
+            <div class="relative flex-1 flex flex-col bg-[#060b16]/90">
+              <textarea id="code-editor-textarea" spellcheck="false"
+                class="flex-1 w-full min-h-[340px] p-4 bg-transparent text-xs sm:text-sm font-mono-code text-teal-100 leading-relaxed outline-none resize-none"
+                placeholder="Upload a file or click '+ Create File' to start coding..."></textarea>
+            </div>
+
+            <!-- Bottom Status Bar -->
+            <div class="px-4 py-2 bg-slate-950/90 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono-code text-slate-400">
+              <span id="editor-lines-count">Lines: 0</span>
+              <span class="text-teal-300/80">UTF-8 &bull; Live Sync Active</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- VIEW 2: TERMUX / LINUX DEPLOYMENT TERMINAL            -->
+      <!-- ===================================================== -->
+      <section id="view-terminal" class="hidden space-y-5">
+        <div class="termux-window rounded-2xl overflow-hidden flex flex-col min-h-[560px]">
+          <!-- Termux Header -->
+          <div class="bg-[#0a1219] border-b border-emerald-500/30 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono-code text-xs font-bold">
+                TERMUX // LINUX
+              </div>
+              <span class="font-mono-code text-xs text-slate-300">u0_a284@ib-mood-syco:~/deploy</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="term-redeploy-btn" type="button" class="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/40 text-xs font-mono-code transition">
+                $ ./deploy.sh
+              </button>
+              <button id="term-preview-btn" type="button" class="px-3 py-1 rounded-lg bg-teal-500/20 hover:bg-teal-500/35 text-teal-200 border border-teal-400/40 text-xs font-mono-code transition">
+                Open Live Site
+              </button>
+              <button id="term-clear-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono-code transition">
+                clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Command Chips -->
+          <div class="bg-[#070d12] border-b border-emerald-500/15 px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
+            <span class="text-[10px] font-mono-code text-slate-500 uppercase mr-1 shrink-0">Quick cmds:</span>
+            <button type="button" data-cmd="help" class="term-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/25 text-[11px] font-mono-code shrink-0">help</button>
+            <button type="button" data-cmd="ls" class="term-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/25 text-[11px] font-mono-code shrink-0">ls -la</button>
+            <button type="button" data-cmd="status" class="term-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/25 text-[11px] font-mono-code shrink-0">status</button>
+            <button type="button" data-cmd="fix404" class="term-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/25 text-[11px] font-mono-code shrink-0">fix404</button>
+            <button type="button" data-cmd="maintenance on" class="term-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-amber-500/20 text-amber-300 border border-amber-500/25 text-[11px] font-mono-code shrink-0">maintenance on</button>
+            <button type="button" data-cmd="maintenance off" class="term-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/25 text-[11px] font-mono-code shrink-0">maintenance off</button>
+            <button type="button" data-cmd="neofetch" class="term-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/25 text-[11px] font-mono-code shrink-0">neofetch</button>
+            <button type="button" data-cmd="preview" class="term-chip px-2.5 py-1 rounded bg-slate-900 hover:bg-violet-500/20 text-violet-300 border border-violet-500/25 text-[11px] font-mono-code shrink-0">preview</button>
+          </div>
+
+          <!-- Terminal Output Log -->
+          <div id="terminal-output" class="termux-scanlines flex-1 p-4 sm:p-5 font-mono-code text-xs sm:text-sm space-y-1.5 overflow-y-auto max-h-[430px] text-emerald-300">
+            <!-- Dynamic terminal lines -->
+          </div>
+
+          <!-- Interactive Prompt Bar -->
+          <form id="terminal-form" class="bg-[#060b10] border-t border-emerald-500/30 px-4 py-3 flex items-center gap-2">
+            <span class="font-mono-code text-xs sm:text-sm text-emerald-400 font-bold shrink-0">u0_a284@syco:~$</span>
+            <input id="terminal-input" type="text" autocomplete="off" placeholder="Type a Linux/Termux command (try: help, status, fix404, neofetch)..."
+              class="flex-1 bg-transparent font-mono-code text-xs sm:text-sm text-white outline-none placeholder:text-slate-600" />
+            <button type="submit" class="px-3 py-1 rounded bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-200 font-mono-code text-xs border border-emerald-400/40 transition">
+              RUN
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- VIEW 3: 404 ERROR FIX & SPA ROUTE GUARD               -->
+      <!-- ===================================================== -->
+      <section id="view-routing" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Route Guard Controls & Interactive Tester -->
+          <div class="lg:col-span-6 glass-3d rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+                  404 Error Auto-Fix Engine
+                </h2>
+                <p class="text-xs text-slate-400 mt-1">Intercepts broken routes, deep links, and missing assets with instant SPA fallback routing.</p>
+              </div>
+              <button id="toggle-404-guard-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-mono-code font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 transition">
+                ENABLED
+              </button>
+            </div>
+
+            <!-- Interactive Route Tester -->
+            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-3">
+              <div class="text-xs font-semibold text-slate-300">Test Any URL Path on Your Deployed Site</div>
+              <div class="flex gap-2">
+                <input id="route-test-input" type="text" value="/broken-page/test" placeholder="/any/path/here"
+                  class="flex-1 rounded-lg bg-slate-900 border border-slate-700 focus:border-teal-400 px-3 py-2 text-xs font-mono-code text-white outline-none" />
+                <button id="run-route-test-btn" type="button" class="px-4 py-2 rounded-lg bg-teal-400/20 hover:bg-teal-400/35 text-teal-200 border border-teal-400/40 text-xs font-semibold transition">
+                  Test Route
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-route="/" class="quick-route-btn text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">/</button>
+                <button type="button" data-route="/about-us" class="quick-route-btn text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">/about-us</button>
+                <button type="button" data-route="/dashboard/404-test" class="quick-route-btn text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">/dashboard/404-test</button>
+                <button type="button" data-route="/api/v1/health" class="quick-route-btn text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">/api/v1/health</button>
+              </div>
+              <div id="route-test-result" class="rounded-lg bg-emerald-500/10 border border-emerald-400/30 p-3 text-xs font-mono-code text-emerald-200">
+                Ready to test routes. With 404 Auto-Fix enabled, unknown paths rewrite cleanly to <span class="text-white">/index.html (HTTP 200)</span>.
+              </div>
+            </div>
+
+            <!-- Broken Link Scanner -->
+            <div class="flex items-center justify-between bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+              <div>
+                <div class="text-xs font-semibold text-white">Scan Uploaded Code for 404 Risks</div>
+                <div id="scan-404-summary" class="text-[11px] text-slate-400 mt-0.5">Checks missing index.html, dead hrefs, and unmapped routes.</div>
+              </div>
+              <button id="scan-404-btn" type="button" class="px-3.5 py-2 rounded-lg bg-violet-500/20 hover:bg-violet-500/35 text-violet-200 border border-violet-400/40 text-xs font-semibold transition shrink-0">
+                Scan &amp; Auto-Fix
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Full-Stack 404 Server Config Generator -->
+          <div class="lg:col-span-6 glass-3d rounded-2xl p-6 flex flex-col space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-base font-bold text-white">Production 404 Fallback Config</h3>
+              <div class="flex gap-1.5">
+                <button type="button" data-cfg="express" class="cfg-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-teal-400/20 text-teal-200 border border-teal-400/40">Express.js</button>
+                <button type="button" data-cfg="nginx" class="cfg-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-slate-900 text-slate-300 border border-slate-700">Nginx</button>
+                <button type="button" data-cfg="redirects" class="cfg-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-slate-900 text-slate-300 border border-slate-700">_redirects</button>
+              </div>
+            </div>
+
+            <pre id="server-config-code" class="flex-1 rounded-xl bg-[#060b16] border border-slate-800 p-4 text-xs font-mono-code text-cyan-200 overflow-x-auto leading-relaxed"></pre>
+
+            <div class="flex justify-end">
+              <button id="copy-config-btn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 text-xs font-mono-code border border-slate-700 flex items-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Server Config
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- VIEW 4: WEBSITE UPDATE & MAINTENANCE MODE             -->
+      <!-- ===================================================== -->
+      <section id="view-maintenance" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Maintenance Controls -->
+          <div class="lg:col-span-6 glass-3d rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                  <i data-lucide="wrench" class="w-5 h-5 text-amber-400"></i>
+                  Maintenance Mode &amp; Live Updates
+                </h2>
+                <p class="text-xs text-slate-400 mt-1">Pause public traffic with a 3D Maintenance Screen while pushing new code updates.</p>
+              </div>
+              <button id="toggle-maintenance-btn" type="button" class="px-4 py-2 rounded-full text-xs font-mono-code font-bold bg-slate-800 text-slate-300 border border-slate-600 transition">
+                OFF
+              </button>
+            </div>
+
+            <div class="space-y-3.5">
+              <div>
+                <label for="maint-title-input" class="block text-xs font-semibold text-slate-300 mb-1">Maintenance Screen Heading</label>
+                <input id="maint-title-input" type="text" value="SYSTEM UPGRADE IN PROGRESS"
+                  class="w-full rounded-xl bg-slate-950/85 border border-slate-700 focus:border-amber-400 px-3.5 py-2 text-xs font-mono-code text-white outline-none" />
+              </div>
+              <div>
+                <label for="maint-msg-input" class="block text-xs font-semibold text-slate-300 mb-1">Visitor Message</label>
+                <textarea id="maint-msg-input" rows="2"
+                  class="w-full rounded-xl bg-slate-950/85 border border-slate-700 focus:border-amber-400 px-3.5 py-2 text-xs text-slate-200 outline-none resize-none">We are deploying legendary 3D upgrades and fresh code to this website. Back online shortly!</textarea>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="maint-eta-input" class="block text-xs font-semibold text-slate-300 mb-1">Estimated Time (Minutes)</label>
+                  <input id="maint-eta-input" type="number" min="1" max="240" value="15"
+                    class="w-full rounded-xl bg-slate-950/85 border border-slate-700 focus:border-amber-400 px-3.5 py-2 text-xs font-mono-code text-white outline-none" />
+                </div>
+                <div>
+                  <label for="update-version-input" class="block text-xs font-semibold text-slate-300 mb-1">Next Release Version</label>
+                  <input id="update-version-input" type="text" value="v1.1.0"
+                    class="w-full rounded-xl bg-slate-950/85 border border-slate-700 focus:border-teal-400 px-3.5 py-2 text-xs font-mono-code text-teal-300 outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Hot-Swap Update Action -->
+            <div class="pt-4 border-t border-slate-800 space-y-3">
+              <div class="text-xs font-semibold text-white">Hot-Swap Website Update</div>
+              <div class="flex flex-wrap gap-2">
+                <label for="update-file-input" class="cursor-pointer px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-teal-200 border border-slate-700 flex items-center gap-1.5 transition">
+                  <i data-lucide="file-plus" class="w-3.5 h-3.5"></i> Upload Updated Files
+                  <input id="update-file-input" type="file" multiple class="hidden" />
+                </label>
+                <button id="push-update-btn" type="button" class="flex-1 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-teal-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition hover:brightness-110">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Push Update &amp; Go Live
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live 3D Maintenance Screen Preview Card -->
+          <div class="lg:col-span-6 glass-3d rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden border-amber-400/30">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-mono-code uppercase tracking-widest text-amber-300">Live Maintenance Preview</span>
+              <span id="maint-preview-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-code bg-slate-800 text-slate-400 border border-slate-700">STANDBY</span>
+            </div>
+
+            <div class="rounded-2xl bg-[#050814]/90 border border-amber-400/30 p-6 sm:p-8 text-center flex flex-col items-center justify-center my-auto relative overflow-hidden">
+              <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center mb-4 maint-pulse">
+                <i data-lucide="cog" class="w-8 h-8 text-amber-400 animate-spin" style="animation-duration: 6s;"></i>
+              </div>
+              <div class="text-[10px] font-mono-code tracking-[0.3em] uppercase text-teal-300 mb-1">IB MOOD SYCO // MAINTENANCE MODE</div>
+              <h3 id="preview-maint-title" class="text-xl sm:text-2xl font-black text-white tracking-wide mb-2">SYSTEM UPGRADE IN PROGRESS</h3>
+              <p id="preview-maint-msg" class="text-xs sm:text-sm text-slate-300 max-w-md mb-5 leading-relaxed">
+                We are deploying legendary 3D upgrades and fresh code to this website. Back online shortly!
+              </p>
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900/90 border border-amber-400/35 font-mono-code text-sm text-amber-300">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+                <span id="preview-maint-timer">ETA: 15:00</span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between text-[11px] font-mono-code text-slate-400">
+              <span>Visitors automatically redirected when ON</span>
+              <button id="open-preview-from-maint-btn" type="button" class="text-amber-300 hover:text-amber-200 underline">Full Screen Preview &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: CREATE NEW CODE FILE                               -->
+  <!-- ========================================================= -->
+  <div id="new-file-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-3d rounded-2xl max-w-md w-full p-6 space-y-4 border-teal-400/40">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Create New Code File</h3>
+        <button id="close-new-file-modal" type="button" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="new-filename-input" class="block text-xs font-semibold text-slate-300 mb-1">Filename with Extension</label>
+          <input id="new-filename-input" type="text" placeholder="e.g. script.js, api.py, Main.java, style.css"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-teal-400 px-3.5 py-2.5 text-sm font-mono-code text-white outline-none" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancel-new-file-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+          <button id="confirm-new-file-btn" type="button" class="px-4 py-2 rounded-xl bg-teal-400 text-slate-950 text-xs font-extrabold">Create File</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: LIVE DEPLOYED WEBSITE / MAINTENANCE PREVIEW        -->
+  <!-- ========================================================= -->
+  <div id="live-preview-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-3d rounded-2xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden border-teal-400/40">
+      <!-- Browser Chrome -->
+      <div class="bg-slate-950 border-b border-slate-800 px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+        </div>
+        <div class="flex-1 max-w-xl bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 flex items-center gap-2 text-xs font-mono-code text-teal-300 truncate">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+          <span id="modal-browser-url" class="truncate">https://ib-mood-syco-live.ibmoodsyco.deploy</span>
+        </div>
+        <button id="close-preview-modal" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <!-- Preview Iframe -->
+      <iframe id="live-preview-iframe" title="Deployed Site Preview" class="flex-1 w-full bg-[#050814] border-0"></iframe>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div id="toast-content" class="glass-3d px-4 py-2.5 rounded-xl text-xs font-mono-code text-teal-200 border-teal-400/50 shadow-xl"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & DEFAULT MULTI-LANGUAGE FILES
+    // =========================================================================
+    const SAMPLES = {
+      html: {
+        name: 'index.html',
+        content: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB MOOD SYCO — Deployed 3D Site</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: #f8fafc; font-family: system-ui, sans-serif; text-align: center;
+    }
+    .card {
+      padding: 2.5rem; border-radius: 1.5rem;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      box-shadow: 0 25px 60px rgba(0, 245, 212, 0.18);
+      max-width: 520px; margin: 1rem;
+    }
+    h1 { color: #00f5d4; letter-spacing: 0.1em; margin: 0 0 0.75rem; }
+    .badge {
+      display: inline-block; padding: 0.3rem 0.9rem; border-radius: 999px;
+      background: rgba(139, 92, 246, 0.25); color: #c4b5fd; font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">LIVE ON IB MOOD SYCO DEPLOY</div>
+    <h1>Deployment Successful</h1>
+    <p>Your custom multi-language website is live with 404 Auto-Fix protection and 3D acceleration.</p>
+  </div>
+</body>
+</html>`
+      },
+      python: {
+        name: 'app.py',
+        content: `from flask import Flask, jsonify, send_from_directory
+import os
+
+app = Flask(__name__, static_folder="public")
+MAINTENANCE_MODE = False
+
+@app.route("/api/health")
+def health():
+    return jsonify({
+        "brand": "IB MOOD SYCO",
+        "status": "maintenance" if MAINTENANCE_MODE else "online",
+        "auto_fix_404": True
+    })
+
+@app.errorhandler(404)
+def fallback_404(e):
+    return send_from_directory("public", "index.html"), 200
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", 8080)))`
+      },
+      java: {
+        name: 'Server.java',
+        content: `public class Server {
+    public static void main(String[] args) {
+        String brand = "IB MOOD SYCO by development deploy";
+        boolean fix404 = true;
+        System.out.println("Booting 3D Cloud Node: " + brand);
+        System.out.println("404 Auto-Fix Middleware: " + (fix404 ? "ENABLED" : "OFF"));
+    }
+}`
+      },
+      cpp: {
+        name: 'engine.cpp',
+        content: `#include <iostream>
+int main() {
+    std::cout << "IB MOOD SYCO 3D WebAssembly Engine Ready!" << std::endl;
+    return 0;
+}`
+      },
+      rust: {
+        name: 'main.rs',
+        content: `fn main() {
+    println!("IB MOOD SYCO Rust Edge Worker Online (404 Guard Active)");
+}`
+      }
+    };
+
+    const SERVER_CONFIGS = {
+      express: `// Express.js Full-Stack Server with 404 Fix + Maintenance Mode
+const express = require('express');
+const path = require('path');
+const app = express();
+
+let maintenanceMode = false;
+
+// 1. Maintenance Mode Middleware
+app.use((req, res, next) => {
+  if (maintenanceMode && !req.path.startsWith('/api/admin')) {
+    return res.status(503).sendFile(path.join(__dirname, 'public/maintenance.html'));
+  }
+  next();
+});
+
+app.use(express.static(path.join(__dirname, 'public')));
+
+// 2. Zero-404 SPA Fallback Route
+app.get('*', (req, res) => {
+  res.status(200).sendFile(path.join(__dirname, 'public/index.html'));
+});`,
+      nginx: `# Nginx 404 Auto-Fix & Maintenance Mode Configuration
+server {
+    listen 80;
+    server_name ib-mood-syco-live.ibmoodsyco.deploy;
+    root /var/www/ib-mood-syco/public;
+    index index.html;
+
+    # Maintenance Mode check
+    if (-f /var/www/ib-mood-syco/maintenance.flag) {
+        return 503;
+    }
+
+    # Fix all 404 errors by falling back to index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}`,
+      redirects: `# Netlify / Cloudflare Pages _redirects (Zero 404 Fix)
+/*    /index.html   200`
+    };
+
+    const state = {
+      files: [
+        { id: 'f1', name: SAMPLES.html.name, content: SAMPLES.html.content },
+        { id: 'f2', name: SAMPLES.python.name, content: SAMPLES.python.content },
+        { id: 'f3', name: SAMPLES.java.name, content: SAMPLES.java.content }
+      ],
+      activeFileId: 'f1',
+      siteName: 'ib-mood-syco-live',
+      deployed: false,
+      version: 'v1.0.0',
+      fix404: true,
+      maintenanceMode: false,
+      maintTitle: 'SYSTEM UPGRADE IN PROGRESS',
+      maintMsg: 'We are deploying legendary 3D upgrades and fresh code to this website. Back online shortly!',
+      maintEtaSeconds: 15 * 60,
+      activeTab: 'studio',
+      activeConfigTab: 'express',
+      loaderTimer: null,
+      maintTimer: null,
+      deployTimers: []
+    };
+
+    // =========================================================================
+    // LANGUAGE DETECTION HELPER
+    // =========================================================================
+    function detectLanguage(filename) {
+      const ext = (filename.split('.').pop() || '').toLowerCase();
+      const map = {
+        html: 'HTML', htm: 'HTML', css: 'CSS', js: 'JavaScript', mjs: 'JavaScript',
+        ts: 'TypeScript', tsx: 'TypeScript', jsx: 'React JSX', py: 'Python',
+        java: 'Java', cpp: 'C++', c: 'C', h: 'C/C++', cs: 'C#', php: 'PHP',
+        go: 'Go', rs: 'Rust', rb: 'Ruby', sql: 'SQL', json: 'JSON',
+        sh: 'Shell', yml: 'YAML', yaml: 'YAML', md: 'Markdown', txt: 'Text', xml: 'XML'
+      };
+      return map[ext] || 'Code';
+    }
+
+    function formatBytes(str) {
+      const bytes = new Blob([str || '']).size;
+      if (bytes < 1024) return bytes + ' B';
+      return (bytes / 1024).toFixed(1) + ' KB';
+    }
+
+    function slugifySiteName(raw) {
+      const clean = (raw || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+      return clean || 'ib-mood-syco-site';
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const content = document.getElementById('toast-content');
+      content.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-3');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function copyTextSafe(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied!')).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(label + ' copied!'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // LIVE 3D MOVING BACKGROUND (THREE.JS + 2D FALLBACK)
+    // =========================================================================
+    let threeState = { accentHex: 0x00f5d4 };
+
+    function init3DBackground() {
+      const canvas = document.getElementById('bg-3d-canvas');
+      if (!canvas) return;
+
+      let webglOk = false;
+      try {
+        if (window.THREE) {
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+          camera.position.z = 26;
+
+          // Wireframe TorusKnot Core
+          const knotGeo = new THREE.TorusKnotGeometry(6.2, 1.55, 110, 16);
+          const knotMat = new THREE.MeshBasicMaterial({ color: 0x00f5d4, wireframe: true, transparent: true, opacity: 0.2 });
+          const knotMesh = new THREE.Mesh(knotGeo, knotMat);
+          scene.add(knotMesh);
+
+          // Outer Icosahedron Cage
+          const icoGeo = new THREE.IcosahedronGeometry(12.5, 1);
+          const icoMat = new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true, transparent: true, opacity: 0.14 });
+          const icoMesh = new THREE.Mesh(icoGeo, icoMat);
+          scene.add(icoMesh);
+
+          // Orbiting Particle Field
+          const pCount = 950;
+          const pGeo = new THREE.BufferGeometry();
+          const positions = new Float32Array(pCount * 3);
+          const colors = new Float32Array(pCount * 3);
+          const c1 = new THREE.Color(0x00f5d4);
+          const c2 = new THREE.Color(0x8b5cf6);
+          for (let i = 0; i < pCount; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 85;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 65;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 65;
+            const mix = Math.random() > 0.5 ? c1 : c2;
+            colors[i * 3] = mix.r;
+            colors[i * 3 + 1] = mix.g;
+            colors[i * 3 + 2] = mix.b;
+          }
+          pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+          const pMat = new THREE.PointsMaterial({ size: 0.22, vertexColors: true, transparent: true, opacity: 0.8 });
+          const particles = new THREE.Points(pGeo, pMat);
+          scene.add(particles);
+
+          let mouseX = 0, mouseY = 0;
+          window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+          });
+
+          window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+          });
+
+          function animate() {
+            requestAnimationFrame(animate);
+            knotMesh.rotation.x += 0.0045;
+            knotMesh.rotation.y += 0.0065;
+            icoMesh.rotation.x -= 0.0025;
+            icoMesh.rotation.y -= 0.0035;
+            particles.rotation.y += 0.0012;
+            particles.rotation.x += 0.0005;
+
+            camera.position.x += (mouseX * 4.5 - camera.position.x) * 0.04;
+            camera.position.y += (-mouseY * 3.5 - camera.position.y) * 0.04;
+            camera.lookAt(scene.position);
+
+            knotMat.color.lerp(new THREE.Color(threeState.accentHex), 0.05);
+            renderer.render(scene, camera);
+          }
+          animate();
+          webglOk = true;
+        }
+      } catch (err) {
+        webglOk = false;
+      }
+
+      if (!webglOk) {
+        // Pure 2D Animated Starfield & Geometric Fallback
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const stars = Array.from({ length: 120 }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 1.8 + 0.5,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6
+        }));
+        function resize2d() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        resize2d();
+        window.addEventListener('resize', resize2d);
+        function loop2d() {
+          requestAnimationFrame(loop2d);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (const s of stars) {
+            s.x = (s.x + s.vx + canvas.width) % canvas.width;
+            s.y = (s.y + s.vy + canvas.height) % canvas.height;
+            ctx.fillStyle = state.maintenanceMode ? 'rgba(245,158,11,0.65)' : 'rgba(0,245,212,0.55)';
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        loop2d();
+      }
+    }
+
+    // =========================================================================
+    // 0 - 100% LOADING SCREEN CONTROLLER
+    // =========================================================================
+    function startLoadingSequence() {
+      const overlay = document.getElementById('loading-screen');
+      const pctEl = document.getElementById('loader-percent');
+      const barEl = document.getElementById('loader-bar');
+      const stepEl = document.getElementById('loader-step');
+      const statusEl = document.getElementById('loader-status');
+
+      clearInterval(state.loaderTimer);
+      overlay.classList.remove('hidden-loader');
+      overlay.style.display = 'flex';
+
+      let progress = 0;
+      const stages = [
+        [15, 'Initializing 3D WebGL shaders...'],
+        [38, 'Loading multi-language compilers (HTML, Python, Java)...'],
+        [64, 'Mounting Termux / Linux deploy kernel...'],
+        [86, 'Activating 404 Route Guard & Maintenance Engine...'],
+        [100, 'IB MOOD SYCO ready — launching workspace!']
+      ];
+
+      state.loaderTimer = setInterval(() => {
+        progress += 2;
+        if (progress > 100) progress = 100;
+        pctEl.textContent = progress + '%';
+        barEl.style.width = progress + '%';
+        stepEl.textContent = progress + ' / 100';
+
+        for (const [threshold, msg] of stages) {
+          if (progress <= threshold) {
+            statusEl.textContent = msg;
+            break;
+          }
+        }
+
+        if (progress >= 100) {
+          clearInterval(state.loaderTimer);
+          setTimeout(() => {
+            overlay.classList.add('hidden-loader');
+            setTimeout(() => { overlay.style.display = 'none'; }, 650);
+          }, 320);
+        }
+      }, 48);
+    }
+
+    // =========================================================================
+    // NAVIGATION & UI RENDERING
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['studio', 'terminal', 'routing', 'maintenance'].forEach((t) => {
+        const sec = document.getElementById('view-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== tabName);
+      });
+
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition bg-teal-400/20 text-teal-200 border border-teal-400/40'
+          : 'nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition text-slate-300 hover:text-white border border-transparent';
+      });
+
+      document.querySelectorAll('.nav-tab-btn-mobile').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-tab-btn-mobile px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 bg-teal-400/20 text-teal-200 border border-teal-400/40'
+          : 'nav-tab-btn-mobile px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 bg-slate-900 text-slate-300 border border-slate-700';
+      });
+
+      // Dynamic 3D color shift per view
+      if (state.maintenanceMode) threeState.accentHex = 0xf59e0b;
+      else if (tabName === 'terminal') threeState.accentHex = 0x22c55e;
+      else if (tabName === 'routing') threeState.accentHex = 0x8b5cf6;
+      else threeState.accentHex = 0x00f5d4;
+
+      document.getElementById('mobile-nav').classList.add('hidden');
+    }
+
+    function renderWorkspace() {
+      const tabsBar = document.getElementById('file-tabs-bar');
+      const editor = document.getElementById('code-editor-textarea');
+      const langBadge = document.getElementById('active-file-lang');
+      const fileNameEl = document.getElementById('active-file-name');
+      const fileSizeEl = document.getElementById('active-file-size');
+      const linesEl = document.getElementById('editor-lines-count');
+
+      // Update stats
+      const langs = [...new Set(state.files.map((f) => detectLanguage(f.name)))];
+      document.getElementById('stat-file-count').textContent = state.files.length;
+      document.getElementById('stat-lang-count').textContent = langs.length;
+      document.getElementById('stat-lang-list').textContent = langs.length ? langs.join(', ') : 'None';
+      document.getElementById('stat-version').textContent = state.version;
+      document.getElementById('stat-deploy-state').textContent = state.deployed ? 'Live on cloud node' : 'Ready to deploy';
+
+      // Render file tabs
+      tabsBar.innerHTML = '';
+      if (state.files.length === 0) {
+        tabsBar.innerHTML = '<span class="text-xs font-mono-code text-slate-500 px-2 py-1">No files uploaded yet. Upload or click a starter template.</span>';
+        langBadge.textContent = 'NONE';
+        fileNameEl.textContent = 'No file selected';
+        fileSizeEl.textContent = '0 B';
+        editor.value = '';
+        linesEl.textContent = 'Lines: 0';
+        return;
+      }
+
+      if (!state.files.find((f) => f.id === state.activeFileId)) {
+        state.activeFileId = state.files[0].id;
+      }
+
+      state.files.forEach((file) => {
+        const active = file.id === state.activeFileId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg text-xs font-mono-code flex items-center gap-1.5 bg-teal-400/20 text-teal-200 border border-teal-400/45 shrink-0'
+          : 'px-3 py-1.5 rounded-lg text-xs font-mono-code flex items-center gap-1.5 bg-slate-950/70 text-slate-400 hover:text-slate-200 border border-slate-800 shrink-0';
+        btn.textContent = file.name;
+        btn.addEventListener('click', () => {
+          state.activeFileId = file.id;
+          renderWorkspace();
+        });
+        tabsBar.appendChild(btn);
+      });
+
+      const activeFile = state.files.find((f) => f.id === state.activeFileId);
+      if (activeFile) {
+        langBadge.textContent = detectLanguage(activeFile.name);
+        fileNameEl.textContent = activeFile.name;
+        fileSizeEl.textContent = formatBytes(activeFile.content);
+        editor.value = activeFile.content;
+        linesEl.textContent = 'Lines: ' + (activeFile.content ? activeFile.content.split('\n').length : 0);
+      }
+    }
+
+    function updateUrlDisplay() {
+      const slug = slugifySiteName(state.siteName);
+      const url = 'https://' + slug + '.ibmoodsyco.deploy';
+      document.getElementById('live-url-preview').textContent = url;
+      document.getElementById('modal-browser-url').textContent = url;
+    }
+
+    // =========================================================================
+    // FILE UPLOAD HANDLER (MULTI-LANGUAGE)
+    // =========================================================================
+    function handleUploadedFiles(fileList, isUpdateFlow = false) {
+      if (!fileList || !fileList.length) return;
+      const arr = Array.from(fileList);
+      let loadedCount = 0;
+
+      arr.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const text = String(ev.target.result || '');
+          const existing = state.files.find((f) => f.name.toLowerCase() === file.name.toLowerCase());
+          if (existing) {
+            existing.content = text;
+            state.activeFileId = existing.id;
+          } else {
+            const newId = 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            state.files.push({ id: newId, name: file.name, content: text });
+            state.activeFileId = newId;
+          }
+          loadedCount++;
+          if (loadedCount === arr.length) {
+            renderWorkspace();
+            showToast(isUpdateFlow
+              ? `Loaded ${loadedCount} updated file(s). Click "Push Update & Go Live"!`
+              : `Uploaded ${loadedCount} file(s) into workspace!`);
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    // =========================================================================
+    // TERMUX / LINUX TERMINAL ENGINE
+    // =========================================================================
+    function appendTermLine(text, colorClass = 'text-emerald-300') {
+      const out = document.getElementById('terminal-output');
+      const div = document.createElement('div');
+      div.className = 'whitespace-pre-wrap break-words ' + colorClass;
+      div.textContent = text;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function runDeploymentSequence(isHotSwap = false) {
+      state.deployTimers.forEach((t) => clearTimeout(t));
+      state.deployTimers = [];
+
+      const slug = slugifySiteName(state.siteName);
+      const url = `https://${slug}.ibmoodsyco.deploy`;
+      const langs = [...new Set(state.files.map((f) => detectLanguage(f.name)))];
+
+      switchTab('terminal');
+      appendTermLine('');
+      appendTermLine(`u0_a284@ib-mood-syco:~/deploy$ ./deploy.sh --site=${slug} --release=${state.version}${isHotSwap ? ' --hot-swap' : ''}`, 'text-white font-bold');
+
+      const steps = [
+        [220, `[IB MOOD SYCO] Booting Linux/Termux deployment pipeline (${state.version})...`, 'text-cyan-300'],
+        [520, `[FILES] Indexing ${state.files.length} source file(s): ${state.files.map((f) => f.name).join(', ') || 'default-bundle'}`, 'text-slate-300'],
+        [850, `[LANG]  Compilers verified for: ${langs.join(', ') || 'HTML/Static'}`, 'text-violet-300'],
+        [1180, `[404]   ${state.fix404 ? 'Injecting Zero-404 SPA Fallback Router (/* -> /index.html 200 OK)... DONE' : '404 Auto-Fix disabled (strict mode).'}`, state.fix404 ? 'text-emerald-400' : 'text-amber-300'],
+        [1520, `[BUILD] Optimizing 3D WebGL shaders & minifying edge bundle... 100%`, 'text-teal-300'],
+        [1880, `[NET]   Binding SSL/TLS certificate to ${url}... OK`, 'text-emerald-300'],
+        [2200, `✔ DEPLOYMENT LIVE: ${url}  (${state.maintenanceMode ? 'MAINTENANCE SCREEN ACTIVE' : 'PUBLIC ONLINE'})`, 'text-emerald-400 font-bold'],
+        [2400, `Tip: Type "preview" to view your live site, "fix404" to verify routes, or "maintenance on" to enable Maintenance Mode.`, 'text-slate-400']
+      ];
+
+      steps.forEach(([delay, msg, cls]) => {
+        const id = setTimeout(() => {
+          appendTermLine(msg, cls);
+          if (delay === 2200) {
+            state.deployed = true;
+            updateHeaderStatus();
+            renderWorkspace();
+            showToast('Website deployed successfully!');
+          }
+        }, delay);
+        state.deployTimers.push(id);
+      });
+    }
+
+    function executeTerminalCommand(rawCmd) {
+      const cmd = rawCmd.trim();
+      if (!cmd) return;
+      appendTermLine(`u0_a284@syco:~$ ${cmd}`, 'text-white');
+
+      const lower = cmd.toLowerCase();
+      if (lower === 'help') {
+        appendTermLine('Available Termux / IB MOOD SYCO commands:', 'text-cyan-300');
+        appendTermLine('  ls / ls -la        List all uploaded project files');
+        appendTermLine('  status             Show live server, 404 guard & maintenance status');
+        appendTermLine('  deploy             Run full deployment pipeline');
+        appendTermLine('  preview            Open live deployed website (or Maintenance screen)');
+        appendTermLine('  fix404             Run 404 error diagnostic & enable SPA auto-fix');
+        appendTermLine('  maintenance on     Enable 3D Maintenance Mode');
+        appendTermLine('  maintenance off    Disable Maintenance Mode (go live)');
+        appendTermLine('  neofetch           Display IB MOOD SYCO Linux system info');
+        appendTermLine('  clear              Clear terminal output');
+      } else if (lower === 'clear') {
+        document.getElementById('terminal-output').innerHTML = '';
+      } else if (lower === 'ls' || lower === 'ls -la') {
+        if (!state.files.length) {
+          appendTermLine('(empty workspace)', 'text-slate-400');
+        } else {
+          appendTermLine(`total ${state.files.length}`, 'text-slate-400');
+          state.files.forEach((f) => {
+            appendTermLine(`-rw-r--r-- 1 syco dev ${formatBytes(f.content).padStart(7)}  ${f.name}  [${detectLanguage(f.name)}]`, 'text-teal-200');
+          });
+        }
+      } else if (lower === 'status') {
+        const slug = slugifySiteName(state.siteName);
+        appendTermLine(`Site URL:          https://${slug}.ibmoodsyco.deploy`, 'text-cyan-300');
+        appendTermLine(`Release:           ${state.version} (${state.deployed ? 'LIVE' : 'STAGED'})`);
+        appendTermLine(`404 Auto-Fix:      ${state.fix404 ? 'ACTIVE (HTTP 200 Fallback)' : 'OFF'}`, state.fix404 ? 'text-emerald-400' : 'text-amber-300');
+        appendTermLine(`Maintenance Mode:  ${state.maintenanceMode ? 'ON (Visitors blocked)' : 'OFF (Public live)'}`, state.maintenanceMode ? 'text-amber-300' : 'text-emerald-400');
+      } else if (lower === 'deploy' || lower === './deploy.sh') {
+        runDeploymentSequence(false);
+      } else if (lower === 'preview') {
+        appendTermLine('Launching live browser preview...', 'text-violet-300');
+        openLiveSitePreview();
+      } else if (lower === 'fix404') {
+        set404Fix(true);
+        appendTermLine('[404 GUARD] Audited all routes. Fallback rule (/* -> /index.html 200) is ACTIVE. Zero 404 errors detected.', 'text-emerald-400');
+      } else if (lower === 'maintenance on') {
+        setMaintenanceMode(true);
+        appendTermLine('[MAINTENANCE] 3D Maintenance Mode ENABLED. Visitors now see the upgrade screen.', 'text-amber-300');
+      } else if (lower === 'maintenance off') {
+        setMaintenanceMode(false);
+        appendTermLine('[MAINTENANCE] Maintenance Mode DISABLED. Website is back online!', 'text-emerald-400');
+      } else if (lower === 'neofetch') {
+        appendTermLine(`   _____ __  __   IB MOOD SYCO OS (Termux Cloud)`, 'text-cyan-300');
+        appendTermLine(`  |_   _|  \\/  |  Host: development-deploy-3d`, 'text-cyan-300');
+        appendTermLine(`    | | | |\\/| |  Kernel: Linux 6.8.0-syco-edge`, 'text-teal-300');
+        appendTermLine(`    | | | |  | |  Shell: bash 5.2 (Termux Theme)`, 'text-teal-300');
+        appendTermLine(`   |___||_|  |_|  404 Guard: ${state.fix404 ? 'ENABLED' : 'OFF'} | Files: ${state.files.length}`, 'text-violet-300');
+      } else {
+        appendTermLine(`bash: ${cmd}: command not found. Type "help" for available commands.`, 'text-rose-400');
+      }
+    }
+
+    // =========================================================================
+    // 404 ROUTE GUARD & SERVER CONFIGS
+    // =========================================================================
+    function set404Fix(enabled) {
+      state.fix404 = enabled;
+      const btn = document.getElementById('toggle-404-guard-btn');
+      const stat = document.getElementById('stat-404-state');
+      const chk = document.getElementById('studio-404-checkbox');
+      chk.checked = enabled;
+      if (enabled) {
+        btn.textContent = 'ENABLED';
+        btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono-code font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 transition';
+        stat.textContent = 'ACTIVE';
+        stat.className = 'text-2xl font-extrabold text-emerald-300 font-mono-code';
+      } else {
+        btn.textContent = 'DISABLED';
+        btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono-code font-bold bg-rose-500/20 text-rose-300 border border-rose-400/50 transition';
+        stat.textContent = 'OFF';
+        stat.className = 'text-2xl font-extrabold text-rose-400 font-mono-code';
+      }
+    }
+
+    function testRoutePath(pathStr) {
+      const cleanPath = pathStr.startsWith('/') ? pathStr : '/' + pathStr;
+      const resultEl = document.getElementById('route-test-result');
+      const hasExactFile = state.files.some((f) => '/' + f.name.toLowerCase() === cleanPath.toLowerCase());
+
+      if (state.maintenanceMode) {
+        resultEl.className = 'rounded-lg bg-amber-500/15 border border-amber-400/40 p-3 text-xs font-mono-code text-amber-200';
+        resultEl.textContent = `HTTP 503 SERVICE UNAVAILABLE → Maintenance Mode is ON. "${cleanPath}" displays the 3D Maintenance Screen.`;
+        return;
+      }
+
+      if (cleanPath === '/' || hasExactFile || cleanPath === '/api/v1/health') {
+        resultEl.className = 'rounded-lg bg-emerald-500/10 border border-emerald-400/35 p-3 text-xs font-mono-code text-emerald-200';
+        resultEl.textContent = `HTTP 200 OK → Direct match resolved cleanly for "${cleanPath}".`;
+      } else if (state.fix404) {
+        resultEl.className = 'rounded-lg bg-teal-500/15 border border-teal-400/40 p-3 text-xs font-mono-code text-teal-200';
+        resultEl.textContent = `HTTP 200 OK (404 AUTO-FIXED) → Unknown route "${cleanPath}" intercepted & safely routed to /index.html!`;
+      } else {
+        resultEl.className = 'rounded-lg bg-rose-500/15 border border-rose-400/40 p-3 text-xs font-mono-code text-rose-200';
+        resultEl.textContent = `HTTP 404 NOT FOUND → "${cleanPath}" failed because 404 Auto-Fix is disabled. Enable it to heal automatically.`;
+      }
+    }
+
+    function renderServerConfig(type) {
+      state.activeConfigTab = type;
+      document.getElementById('server-config-code').textContent = SERVER_CONFIGS[type] || SERVER_CONFIGS.express;
+      document.querySelectorAll('.cfg-tab-btn').forEach((btn) => {
+        const active = btn.dataset.cfg === type;
+        btn.className = active
+          ? 'cfg-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-teal-400/20 text-teal-200 border border-teal-400/40'
+          : 'cfg-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-slate-900 text-slate-300 border border-slate-700';
+      });
+    }
+
+    // =========================================================================
+    // MAINTENANCE MODE & LIVE UPDATE ENGINE
+    // =========================================================================
+    function updateHeaderStatus() {
+      const pill = document.getElementById('header-status-pill');
+      const text = document.getElementById('header-status-text');
+      const banner = document.getElementById('global-maint-banner');
+
+      if (state.maintenanceMode) {
+        pill.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-amber-500/20 text-amber-300 border border-amber-400/45';
+        text.textContent = 'MAINTENANCE';
+        banner.classList.remove('hidden');
+      } else if (state.deployed) {
+        pill.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-emerald-500/15 text-emerald-300 border border-emerald-400/35';
+        text.textContent = 'LIVE ' + state.version;
+        banner.classList.add('hidden');
+      } else {
+        pill.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-teal-500/15 text-teal-300 border border-teal-400/30';
+        text.textContent = 'READY';
+        banner.classList.add('hidden');
+      }
+    }
+
+    function setMaintenanceMode(enabled) {
+      state.maintenanceMode = enabled;
+      const btn = document.getElementById('toggle-maintenance-btn');
+      const badge = document.getElementById('maint-preview-badge');
+
+      if (enabled) {
+        btn.textContent = 'ACTIVE (ON)';
+        btn.className = 'px-4 py-2 rounded-full text-xs font-mono-code font-bold bg-amber-500/25 text-amber-300 border border-amber-400/60 maint-pulse transition';
+        badge.textContent = 'LIVE TO VISITORS';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-mono-code bg-amber-500/20 text-amber-300 border border-amber-400/40';
+        threeState.accentHex = 0xf59e0b;
+        startMaintCountdown();
+      } else {
+        btn.textContent = 'OFF';
+        btn.className = 'px-4 py-2 rounded-full text-xs font-mono-code font-bold bg-slate-800 text-slate-300 border border-slate-600 transition';
+        badge.textContent = 'STANDBY';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-mono-code bg-slate-800 text-slate-400 border border-slate-700';
+        threeState.accentHex = state.activeTab === 'terminal' ? 0x22c55e : 0x00f5d4;
+        clearInterval(state.maintTimer);
+      }
+      updateHeaderStatus();
+    }
+
+    function startMaintCountdown() {
+      clearInterval(state.maintTimer);
+      const mins = Math.max(1, parseInt(document.getElementById('maint-eta-input').value, 10) || 15);
+      state.maintEtaSeconds = mins * 60;
+      const renderClock = () => {
+        const m = String(Math.floor(state.maintEtaSeconds / 60)).padStart(2, '0');
+        const s = String(state.maintEtaSeconds % 60).padStart(2, '0');
+        document.getElementById('preview-maint-timer').textContent = `ETA: ${m}:${s}`;
+      };
+      renderClock();
+      state.maintTimer = setInterval(() => {
+        if (state.maintEtaSeconds > 0) state.maintEtaSeconds--;
+        renderClock();
+      }, 1000);
+    }
+
+    // =========================================================================
+    // LIVE SITE / MAINTENANCE PREVIEW MODAL
+    // =========================================================================
+    function openLiveSitePreview() {
+      const modal = document.getElementById('live-preview-modal');
+      const iframe = document.getElementById('live-preview-iframe');
+      updateUrlDisplay();
+
+      let docHtml = '';
+      if (state.maintenanceMode) {
+        const escTitle = state.maintTitle.replace(/</g, '&lt;');
+        const escMsg = state.maintMsg.replace(/</g, '&lt;');
+        const etaMins = Math.max(1, parseInt(document.getElementById('maint-eta-input').value, 10) || 15);
+        docHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+          body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#1e1b4b,#050814);color:#f8fafc;font-family:system-ui,sans-serif;text-align:center;overflow:hidden}
+          .box{padding:3rem 2rem;max-width:560px;border-radius:24px;background:rgba(15,23,42,0.85);border:1px solid rgba(245,158,11,0.5);box-shadow:0 30px 80px rgba(245,158,11,0.18)}
+          .ring{width:76px;height:76px;margin:0 auto 1.2rem;border-radius:50%;border:4px solid rgba(245,158,11,0.2);border-top-color:#f59e0b;animation:spin 1.4s linear infinite}
+          @keyframes spin{to{transform:rotate(360deg)}}
+          .brand{font-family:monospace;font-size:12px;letter-spacing:0.28em;color:#00f5d4;margin-bottom:8px}
+          h1{margin:0 0 12px;font-size:26px;color:#fbbf24}
+          p{color:#cbd5e1;line-height:1.6;font-size:14px;margin:0 0 20px}
+          .eta{display:inline-block;padding:8px 18px;border-radius:12px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.45);color:#fde68a;font-family:monospace;font-weight:700}
+        </style></head><body><div class="box"><div class="ring"></div><div class="brand">IB MOOD SYCO // MAINTENANCE MODE</div><h1>${escTitle}</h1><p>${escMsg}</p><div class="eta">Estimated Return: ${etaMins} min</div></div></body></html>`;
+      } else {
+        const htmlFile = state.files.find((f) => /\.html?$/i.test(f.name));
+        if (htmlFile) {
+          docHtml = htmlFile.content;
+        } else {
+          const listItems = state.files.map((f) => `<li><strong>${f.name.replace(/</g, '&lt;')}</strong> (${detectLanguage(f.name)})</li>`).join('');
+          docHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+            body{margin:0;padding:2.5rem;background:#050814;color:#e2e8f0;font-family:monospace}
+            h1{color:#00f5d4} ul{line-height:1.9}
+          </style></head><body><h1>IB MOOD SYCO — Deployed Backend Project (${state.version})</h1><p>No index.html uploaded; showing active deployed source files:</p><ul>${listItems || '<li>Empty project</li>'}</ul></body></html>`;
+        }
+      }
+
+      iframe.srcdoc = docHtml;
+      modal.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 3D CARD TILT INTERACTION
+    // =========================================================================
+    function initCardTilt() {
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(1000px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+
+    // =========================================================================
+    // WIRE ALL EVENT LISTENERS ON INIT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      init3DBackground();
+      initCardTilt();
+      renderWorkspace();
+      updateUrlDisplay();
+      renderServerConfig('express');
+      startLoadingSequence();
+
+      // Welcome message in Termux
+      appendTermLine('Welcome to IB MOOD SYCO — Termux / Linux Deployment Shell', 'text-cyan-300 font-bold');
+      appendTermLine('by development deploy | Zero-404 Engine & Maintenance Mode Ready', 'text-slate-400');
+      appendTermLine('Type "help" or click "Deploy Your Website" from Deploy Studio.', 'text-emerald-400');
+
+      // Loader buttons
+      document.getElementById('skip-loader-btn').addEventListener('click', () => {
+        clearInterval(state.loaderTimer);
+        const overlay = document.getElementById('loading-screen');
+        overlay.classList.add('hidden-loader');
+        setTimeout(() => { overlay.style.display = 'none'; }, 350);
+      });
+      document.getElementById('replay-loader-btn').addEventListener('click', startLoadingSequence);
+
+      // Navigation tabs
+      document.querySelectorAll('.nav-tab-btn, .nav-tab-btn-mobile').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-nav').classList.toggle('hidden');
+      });
+      document.getElementById('banner-goto-maint-btn').addEventListener('click', () => switchTab('maintenance'));
+
+      // File upload & Drag/Drop
+      const fileInput = document.getElementById('code-file-input');
+      const dropZone = document.getElementById('drop-zone');
+      fileInput.addEventListener('change', (e) => {
+        handleUploadedFiles(e.target.files, false);
+        fileInput.value = '';
+      });
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.add('dropzone-active'); });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.remove('dropzone-active'); });
+      });
+      dropZone.addEventListener('drop', (e) => handleUploadedFiles(e.dataTransfer.files, false));
+
+      // Quick sample loaders
+      document.querySelectorAll('.sample-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sample = SAMPLES[btn.dataset.sample];
+          if (!sample) return;
+          const existing = state.files.find((f) => f.name === sample.name);
+          if (existing) {
+            state.activeFileId = existing.id;
+          } else {
+            const id = 'f_' + Date.now();
+            state.files.push({ id, name: sample.name, content: sample.content });
+            state.activeFileId = id;
+          }
+          renderWorkspace();
+          showToast(`Loaded ${sample.name}`);
+        });
+      });
+
+      // Editor save / delete / clear
+      document.getElementById('save-code-edit-btn').addEventListener('click', () => {
+        const f = state.files.find((x) => x.id === state.activeFileId);
+        if (!f) return;
+        f.content = document.getElementById('code-editor-textarea').value;
+        renderWorkspace();
+        showToast(`Saved ${f.name}`);
+      });
+      document.getElementById('code-editor-textarea').addEventListener('input', (e) => {
+        const f = state.files.find((x) => x.id === state.activeFileId);
+        if (f) f.content = e.target.value;
+        document.getElementById('editor-lines-count').textContent = 'Lines: ' + (e.target.value ? e.target.value.split('\n').length : 0);
+      });
+      document.getElementById('delete-active-file-btn').addEventListener('click', () => {
+        if (!state.files.length) return;
+        const removed = state.files.find((x) => x.id === state.activeFileId);
+        state.files = state.files.filter((x) => x.id !== state.activeFileId);
+        state.activeFileId = state.files[0] ? state.files[0].id : null;
+        renderWorkspace();
+        if (removed) showToast(`Removed ${removed.name}`);
+      });
+      document.getElementById('clear-files-btn').addEventListener('click', () => {
+        state.files = [];
+        state.activeFileId = null;
+        renderWorkspace();
+        showToast('Workspace cleared');
+      });
+
+      // Create new file modal
+      const newFileModal = document.getElementById('new-file-modal');
+      const newFileInput = document.getElementById('new-filename-input');
+      document.getElementById('add-new-file-btn').addEventListener('click', () => {
+        newFileInput.value = '';
+        newFileModal.classList.remove('hidden');
+        newFileInput.focus();
+      });
+      document.getElementById('close-new-file-modal').addEventListener('click', () => newFileModal.classList.add('hidden'));
+      document.getElementById('cancel-new-file-btn').addEventListener('click', () => newFileModal.classList.add('hidden'));
+      document.getElementById('confirm-new-file-btn').addEventListener('click', () => {
+        const name = newFileInput.value.trim();
+        if (!name) { showToast('Please enter a filename (e.g. script.js)'); return; }
+        const id = 'f_' + Date.now();
+        state.files.push({ id, name, content: `// ${name} — created in IB MOOD SYCO\n` });
+        state.activeFileId = id;
+        newFileModal.classList.add('hidden');
+        renderWorkspace();
+        showToast(`Created ${name}`);
+      });
+
+      // Site name & deploy CTA
+      document.getElementById('site-name-input').addEventListener('input', (e) => {
+        state.siteName = e.target.value;
+        updateUrlDisplay();
+      });
+      document.getElementById('copy-url-btn').addEventListener('click', () => {
+        copyTextSafe(document.getElementById('live-url-preview').textContent, 'Website URL');
+      });
+      document.getElementById('studio-404-checkbox').addEventListener('change', (e) => set404Fix(e.target.checked));
+      document.getElementById('deploy-now-btn').addEventListener('click', () => runDeploymentSequence(false));
+
+      // Terminal controls
+      document.getElementById('terminal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('terminal-input');
+        executeTerminalCommand(inp.value);
+        inp.value = '';
+      });
+      document.querySelectorAll('.term-chip').forEach((chip) => {
+        chip.addEventListener('click', () => executeTerminalCommand(chip.dataset.cmd));
+      });
+      document.getElementById('term-redeploy-btn').addEventListener('click', () => runDeploymentSequence(false));
+      document.getElementById('term-clear-btn').addEventListener('click', () => {
+        document.getElementById('terminal-output').innerHTML = '';
+      });
+      document.getElementById('term-preview-btn').addEventListener('click', openLiveSitePreview);
+
+      // 404 Route Guard controls
+      document.getElementById('toggle-404-guard-btn').addEventListener('click', () => set404Fix(!state.fix404));
+      document.getElementById('run-route-test-btn').addEventListener('click', () => {
+        testRoutePath(document.getElementById('route-test-input').value);
+      });
+      document.querySelectorAll('.quick-route-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('route-test-input').value = btn.dataset.route;
+          testRoutePath(btn.dataset.route);
+        });
+      });
+      document.getElementById('scan-404-btn').addEventListener('click', () => {
+        const hasIndex = state.files.some((f) => f.name.toLowerCase() === 'index.html');
+        if (!hasIndex) {
+          const id = 'f_' + Date.now();
+          state.files.unshift({ id, name: SAMPLES.html.name, content: SAMPLES.html.content });
+          state.activeFileId = id;
+          renderWorkspace();
+        }
+        set404Fix(true);
+        document.getElementById('scan-404-summary').textContent = hasIndex
+          ? 'Scan complete: index.html verified & 404 fallback active (0 broken routes).'
+          : 'Auto-Fixed: Created fallback index.html & activated 404 Route Guard!';
+        showToast('404 Route Audit passed — all routes protected!');
+      });
+      document.querySelectorAll('.cfg-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => renderServerConfig(btn.dataset.cfg));
+      });
+      document.getElementById('copy-config-btn').addEventListener('click', () => {
+        copyTextSafe(document.getElementById('server-config-code').textContent, 'Server config');
+      });
+
+      // Maintenance & Update controls
+      document.getElementById('toggle-maintenance-btn').addEventListener('click', () => setMaintenanceMode(!state.maintenanceMode));
+      document.getElementById('maint-title-input').addEventListener('input', (e) => {
+        state.maintTitle = e.target.value || 'SYSTEM UPGRADE IN PROGRESS';
+        document.getElementById('preview-maint-title').textContent = state.maintTitle;
+      });
+      document.getElementById('maint-msg-input').addEventListener('input', (e) => {
+        state.maintMsg = e.target.value;
+        document.getElementById('preview-maint-msg').textContent = state.maintMsg;
+      });
+      document.getElementById('maint-eta-input').addEventListener('input', () => {
+        const mins = Math.max(1, parseInt(document.getElementById('maint-eta-input').value, 10) || 15);
+        document.getElementById('preview-maint-timer').textContent = `ETA: ${String(mins).padStart(2, '0')}:00`;
+        if (state.maintenanceMode) startMaintCountdown();
+      });
+      document.getElementById('update-file-input').addEventListener('change', (e) => {
+        handleUploadedFiles(e.target.files, true);
+        e.target.value = '';
+      });
+      document.getElementById('push-update-btn').addEventListener('click', () => {
+        const nextVer = document.getElementById('update-version-input').value.trim() || 'v1.1.0';
+        state.version = nextVer;
+        setMaintenanceMode(false);
+        runDeploymentSequence(true);
+      });
+
+      // Live Preview Modal controls
+      document.getElementById('open-preview-header-btn').addEventListener('click', openLiveSitePreview);
+      document.getElementById('open-preview-from-maint-btn').addEventListener('click', openLiveSitePreview);
+      document.getElementById('close-preview-modal').addEventListener('click', () => {
+        document.getElementById('live-preview-modal').classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
