@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB Digital Cheap v5 — Heavy 3D Store & GTA VI Vice Neon Rush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="bg-vignette"></div>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 0: HEAVY 2-PORTAL LANDING PAGE (STORE HUB + GTA VI 3D GAME)    -->
+  <!-- =================================================================== -->
+  <main id="portalView" class="view-section active-view">
+    <div class="portal-screen">
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center;">
+        <div class="color-studio-pill">
+          <span style="font-size:0.72rem;font-weight:800;color:var(--muted);padding:0 4px;">COLORS:</span>
+          <button class="color-mode-btn active" data-cmode="auto" onclick="setAutoColorMode()">Auto</button>
+          <button class="color-mode-btn" data-cmode="mixed" onclick="setMixedColorMode()">Mixed</button>
+          <input type="color" class="unlimited-color-input" value="#ff1e42" oninput="setCustomUnlimitedColor(this.value)" title="Pick Unlimited Color" />
+        </div>
+        <button class="icon-btn bgm-toggle-btn" onclick="toggleBGM()"><i class="fa-solid fa-music"></i> Music</button>
+      </div>
+
+      <div class="portal-top-brand">
+        <div class="brand-emblem" style="width:58px;height:58px;font-size:1.45rem;">IB</div>
+        <h1>Welcome to <span class="gradient-text">IB Digital Cheap</span></h1>
+        <p>Heavy 3D Interactive Platform — Enter our Cheap AI & Pro Subscriptions Store OR launch GTA VI: Vice Neon Rush directly in your browser!</p>
+      </div>
+
+      <div class="portal-stack">
+        <!-- PORTAL 01 (TOP): IB DIGITAL CHEAP STORE HUB -->
+        <div class="portal-card portal-store-card" onclick="openView('storeView')">
+          <div class="portal-bg-mosaic">
+            <span class="mosaic-chip"><i class="fa-solid fa-robot" style="color:#10b981;"></i> ChatGPT Plus</span>
+            <span class="mosaic-chip"><i class="fa-solid fa-wand-magic-sparkles" style="color:#60a5fa;"></i> Gemini Pro</span>
+            <span class="mosaic-chip"><i class="fa-solid fa-scissors" style="color:#00e5ff;"></i> CapCut Pro</span>
+            <span class="mosaic-chip"><i class="fa-solid fa-tv" style="color:#ef4444;"></i> Netflix 4K</span>
+            <span class="mosaic-chip"><i class="fa-solid fa-pen-nib" style="color:#a855f7;"></i> Canva Pro</span>
+            <span class="mosaic-chip"><i class="fa-solid fa-gem" style="color:#38bdf8;"></i> Gaming UC</span>
+          </div>
+          <div class="portal-content">
+            <div class="portal-pill" style="background:rgba(255,30,66,0.22);border:1px solid var(--accent);color:#fff;">
+              <i class="fa-solid fa-bolt"></i> PORTAL 01 • 55+ CHEAP DIGITAL APPS & 3D AGENCY
+            </div>
+            <h2>IB Digital Cheap — AI & Pro Apps Store</h2>
+            <p>
+              ChatGPT Plus, Gemini Pro, CapCut Pro, Canva Pro, Netflix 4K, Adobe CC, PUBG UC, Free Fire Diamonds + Heavy 3D Agency, ChatGPT o1 Studio & Instant WhatsApp Checkout.
+            </p>
+            <div class="portal-tags">
+              <span>🤖 ChatGPT & Gemini</span>
+              <span>🎬 CapCut & Canva</span>
+              <span>📺 Netflix 4K</span>
+              <span>🛒 Daraz-Style Cart</span>
+              <span>🧠 Free ChatGPT o1</span>
+            </div>
+            <button class="btn btn-primary" style="font-size:1rem;padding:13px 26px;">
+              <i class="fa-solid fa-store"></i> ENTER DIGITAL STORE <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- PORTAL 02 (BELOW): HEAVY 3D GTA VI TRAFFIC & MISSION GAME -->
+        <div class="portal-card portal-gta-card" onclick="openView('gtaView')">
+          <div class="portal-bg-mosaic" style="opacity:0.22;">
+            <span class="mosaic-chip" style="border-color:#ff1e42;color:#ff8095;"><i class="fa-solid fa-car-side"></i> GTA VI STYLE</span>
+            <span class="mosaic-chip" style="border-color:#00e5ff;color:#80d8ff;"><i class="fa-solid fa-cloud-rain"></i> RAIN & NEON CITY</span>
+            <span class="mosaic-chip" style="border-color:#ffd700;color:#ffe57f;"><i class="fa-solid fa-trophy"></i> MISSIONS & LEADERBOARD</span>
+            <span class="mosaic-chip" style="border-color:#00e676;color:#69f0ae;"><i class="fa-solid fa-gauge-high"></i> SMOOTH HIGH FPS</span>
+          </div>
+          <div class="portal-content">
+            <div class="portal-pill" style="background:rgba(0,229,255,0.2);border:1px solid #00e5ff;color:#80d8ff;">
+              <i class="fa-solid fa-gamepad"></i> PORTAL 02 • HEAVY 3D HIGHWAY TRAFFIC & MISSION GAME
+            </div>
+            <h2>GTA VI: Vice Neon Rush (Playable 3D Driving!)</h2>
+            <p>
+              Mobile rotate karein ya desktop par khelein! Realistic barish, neon highway traffic se cuts maar kar missions complete karein, Lamborghini / BMW M4 / Bugatti / Hellcat switch karein aur Leaderboard top karein!
+            </p>
+            <div class="portal-tags">
+              <span>🏎️ 4 Supercars Switch</span>
+              <span>🌧️ Rain & Storm Weather</span>
+              <span>🔥 Nitro & Near-Miss Cuts</span>
+              <span>🏆 Live Leaderboard</span>
+            </div>
+            <button class="btn btn-primary" style="font-size:1rem;padding:13px 26px;">
+              <i class="fa-solid fa-play"></i> LAUNCH GTA VI GAME <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;color:var(--muted);font-size:0.84rem;margin-top:6px;">
+        Direct WhatsApp Support & Orders: <b style="color:#fff;">+503 6606 1763</b> •
+        <a href="https://whatsapp.com/channel/0029Vb9aeAaICVfjyL17jz0L" target="_blank" style="color:#25d366;font-weight:700;">Join WhatsApp Channel</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 1: COMPLETE IB DIGITAL CHEAP STORE (EXACT SAME FULL STORE)     -->
+  <!-- =================================================================== -->
+  <div id="storeView" class="view-section">
+    <div class="top-ticker">
+      <span>⚡ FLASH SALE LIVE: Lowest PKR Rates on AI Tools, Netflix 4K, CapCut Pro, PUBG UC & Free Fire Diamonds!</span>
+      <span class="ticker-pill" id="flashTimer">04:37:52</span>
+      <span>Use Code: <b>IB10</b></span>
+    </div>
+
+    <header class="navbar">
+      <div class="brand-box" onclick="openView('portalView')" title="Back to Main Portal">
+        <div class="brand-emblem">IB</div>
+        <div>
+          <div class="brand-title">IB <span>Digital Cheap</span></div>
+          <div class="brand-sub">3D Store • Agency • ChatGPT o1</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#store">Digital Store</a>
+        <a href="#agency">3D Agency</a>
+        <a href="#seo-hub">Creator Hub & o1</a>
+        <a href="#lucky-spin">Lucky Spin</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button class="icon-btn" onclick="openView('portalView')" style="border-color:var(--accent);">
+          <i class="fa-solid fa-house"></i> Portal
+        </button>
+        <button class="icon-btn" onclick="openView('gtaView')" style="border-color:#00e5ff;color:#80d8ff;">
+          <i class="fa-solid fa-car-side"></i> GTA VI Game
+        </button>
+        <div class="color-studio-pill" title="Unlimited Color Engine">
+          <button class="color-mode-btn active" data-cmode="auto" onclick="setAutoColorMode()">Auto</button>
+          <button class="color-mode-btn" data-cmode="mixed" onclick="setMixedColorMode()">Mixed</button>
+          <input type="color" class="unlimited-color-input" value="#ff1e42" oninput="setCustomUnlimitedColor(this.value)" title="Pick ANY Color" />
+        </div>
+        <button class="icon-btn bgm-toggle-btn" onclick="toggleBGM()"><i class="fa-solid fa-music"></i> Music</button>
+        <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">
+          <i class="fa-solid fa-volume-high"></i> SFX
+        </button>
+        <button class="icon-btn" onclick="toggleCartDrawer()">
+          <i class="fa-solid fa-cart-shopping"></i> <span id="navCartCount">0</span>
+        </button>
+        <a class="icon-btn btn-wa-channel" href="https://whatsapp.com/channel/0029Vb9aeAaICVfjyL17jz0L" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i> Channel
+        </a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <i class="fa-solid fa-bolt"></i> PAKISTAN'S #1 CHEAP DIGITAL & 3D AGENCY PORTAL
+        </div>
+        <h1>
+          Premium AI Apps, Gaming & <span class="gradient-text">3D Digital Power</span> at Unbeatable PKR Rates
+        </h1>
+        <p>
+          Instant delivery on ChatGPT Plus, Gemini Pro, CapCut Pro, Canva Pro, Netflix 4K, PUBG UC, Free Fire Diamonds + Heavy 3D Web Agency & Free ChatGPT o1 / Shorts SEO Hub.
+        </p>
+        <div class="hero-actions">
+          <a href="#store" class="btn btn-primary">
+            <i class="fa-solid fa-fire"></i> Explore 55+ Cheap Plans
+          </a>
+          <a href="https://whatsapp.com/channel/0029Vb9aeAaICVfjyL17jz0L" target="_blank" class="btn btn-green">
+            <i class="fa-brands fa-whatsapp"></i> Join WhatsApp Channel
+          </a>
+          <a href="#chatgpt-o1-card" class="btn btn-outline">
+            <i class="fa-solid fa-robot"></i> Chat with ChatGPT o1
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card"><h3>55+</h3><span>Verified Digital Plans</span></div>
+          <div class="stat-card"><h3>5-15m</h3><span>Fast Delivery</span></div>
+          <div class="stat-card"><h3>100%</h3><span>Warranty Support</span></div>
+        </div>
+      </div>
+
+      <div class="hero-holo-card">
+        <div class="holo-header">
+          <span style="font-weight:800;font-size:1.05rem;"><i class="fa-solid fa-bolt" style="color:var(--accent);"></i> Today's Hot Drops</span>
+          <span class="live-dot">ONLINE NOW</span>
+        </div>
+        <ul class="holo-list">
+          <li><span>Adobe All Apps (1M)</span><span class="holo-price">PKR 165</span></li>
+          <li><span>CapCut Pro (1M)</span><span class="holo-price">PKR 203</span></li>
+          <li><span>Canva Pro (1M)</span><span class="holo-price">PKR 232</span></li>
+          <li><span>Gemini Advanced Pro (1M)</span><span class="holo-price">PKR 285</span></li>
+          <li><span>ChatGPT Plus (1M)</span><span class="holo-price">PKR 376</span></li>
+          <li><span>PUBG 60 UC / FF 100💎</span><span class="holo-price">From PKR 220</span></li>
+        </ul>
+        <a href="https://wa.me/50366061763?text=Assalam-o-Alaikum%20IB%20Digital%20Cheap!%20Mujhe%20subscription%20list%20aur%20details%20chahiye." target="_blank" class="btn btn-green" style="width:100%;">
+          <i class="fa-brands fa-whatsapp"></i> Direct Order: +503 6606 1763
+        </a>
+      </div>
+    </section>
+
+    <section id="store" class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">AUTOMATED DIGITAL STORE</div>
+          <h2>All Subscriptions, AI Tools & Gaming Top-Ups</h2>
+        </div>
+        <div id="productCountLabel" style="color:var(--cyan);font-weight:700;">55+ Products Available</div>
+      </div>
+
+      <div class="store-controls">
+        <div class="search-bar-wrap">
+          <div class="search-input-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search CapCut, ChatGPT, Gemini, Netflix, PUBG UC, Free Fire, Canva..." />
+          </div>
+          <select id="sortSelect" class="sort-select">
+            <option value="default">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="cat-pills">
+          <button class="cat-pill active" data-cat="all">🔥 All Plans</button>
+          <button class="cat-pill" data-cat="ai">🤖 AI & Assistants</button>
+          <button class="cat-pill" data-cat="editing">🎬 Editing & Design</button>
+          <button class="cat-pill" data-cat="streaming">📺 Netflix & Streaming</button>
+          <button class="cat-pill" data-cat="gaming">🎮 PUBG UC & Free Fire</button>
+          <button class="cat-pill" data-cat="vpn">🛡️ VPN, Study & Bundles</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section id="agency" class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">3D CREATIVE & WEB AGENCY</div>
+          <h2>Hire Us for Heavy 3D Websites, Video Editing & Branding</h2>
+        </div>
+      </div>
+      <div class="product-grid" id="agencyGrid"></div>
+    </section>
+
+    <section id="seo-hub" class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">FREE CREATOR & AI TOOLS HUB</div>
+          <h2>YouTube Shorts SEO, AI Prompts & ChatGPT o1 Studio</h2>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-box">
+          <h3><i class="fa-solid fa-chart-line"></i> Shorts / Reels SEO Generator</h3>
+          <input type="text" id="seoTopic" class="tool-input" placeholder="Enter topic (e.g. CapCut Editing, PUBG Clutch)..." />
+          <button class="btn btn-primary" onclick="generateSEO()">Generate Viral Titles & Tags</button>
+          <div class="tool-output" id="seoOutput">Click Generate to get instant high-CTR titles, tags & hashtags...</div>
+          <button class="btn btn-outline" onclick="copyText('seoOutput')"><i class="fa-regular fa-copy"></i> Copy SEO Pack</button>
+        </div>
+
+        <div class="tool-box">
+          <h3><i class="fa-solid fa-font"></i> Stylish Name & Bio Generator</h3>
+          <input type="text" id="fancyInput" class="tool-input" placeholder="Type your name or channel name..." />
+          <button class="btn btn-primary" onclick="generateFancyText()">Generate Stylish Fonts</button>
+          <div class="tool-output" id="fancyOutput">⚡ 𝐈𝐁 𝐃𝐈𝐆𝐈𝐓𝐀𝐋 𝐂𝐇𝐄𝐀𝐏 ⚡</div>
+          <button class="btn btn-outline" onclick="copyText('fancyOutput')"><i class="fa-regular fa-copy"></i> Copy Styles</button>
+        </div>
+
+        <div class="tool-box">
+          <h3><i class="fa-solid fa-clapperboard"></i> 15s AI Video Prompt Builder</h3>
+          <input type="text" id="promptIdea" class="tool-input" placeholder="Enter scene idea (e.g. 3D Neon Car Restoration)..." />
+          <button class="btn btn-primary" onclick="generateAIPrompt()">Build 3-Shot AI Script</button>
+          <div class="tool-output" id="promptOutput">Ready for Google Flow, Runway & Sora prompts...</div>
+          <button class="btn btn-outline" onclick="copyText('promptOutput')"><i class="fa-regular fa-copy"></i> Copy AI Prompt</button>
+        </div>
+
+        <div class="tool-box o1-box" id="chatgpt-o1-card">
+          <div class="o1-header-row">
+            <h3><i class="fa-solid fa-microchip" style="color:#10b981;"></i> ChatGPT o1</h3>
+            <span class="o1-badge">REASONING AI</span>
+          </div>
+          <div class="o1-chat-log" id="o1ChatLog">
+            <div class="o1-msg-bot">Assalam-o-Alaikum! Main ChatGPT o1 Assistant hoon. Koi bhi sawal, script, coding ya study query poochein!</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="chip-btn" onclick="sendO1Message('Write a viral Shorts script')">Shorts Script</button>
+            <button class="chip-btn" onclick="sendO1Message('Help me with HTML website code')">Coding Help</button>
+            <button class="chip-btn" onclick="sendO1Message('Best cheap apps rates')">Store Rates</button>
+          </div>
+          <div class="o1-input-row">
+            <input type="text" id="o1Input" class="tool-input" placeholder="Ask ChatGPT o1 anything..." onkeydown="if(event.key==='Enter') sendO1Message()" />
+            <button class="btn btn-green" style="padding:10px 14px;" onclick="sendO1Message()">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+          <input type="password" id="o1ApiKey" class="tool-input" style="padding:7px 10px;font-size:0.78rem;" placeholder="Optional: Paste OpenAI API Key (sk-...) for live API mode" />
+        </div>
+      </div>
+    </section>
+
+    <section id="lucky-spin" class="container">
+      <div class="spin-section">
+        <div>
+          <div class="section-tag">FUN BONUS ZONE</div>
+          <h2 style="font-size:2rem;margin:8px 0 12px;">Spin the Cyber Wheel & Win Instant Discounts! 🎰</h2>
+          <p style="color:var(--muted);margin-bottom:18px;">
+            Apna luck try karein! Instant 10% ya 15% promo codes jeetein aur apne Cart Checkout mein apply kar ke aur bhi sasta order karein.
+          </p>
+          <button class="btn btn-primary" onclick="spinLuckyWheel()">
+            <i class="fa-solid fa-rotate"></i> SPIN NOW!
+          </button>
+          <div id="spinResult" style="margin-top:14px;font-size:1.05rem;font-weight:700;"></div>
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer"></div>
+          <div class="spin-wheel" id="spinWheel">
+            <div class="wheel-center">SPIN</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">24/7 DIRECT SUPPORT</div>
+          <h2>Contact Us, Custom Orders & Complaint Desk</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 style="margin-bottom:12px;">Direct WhatsApp & Channel</h3>
+          <p style="color:var(--muted);margin-bottom:18px;">
+            Order tracking, replacement warranty, bulk reseller rates, ya kisi bhi complaint ke liye seedha hamare official WhatsApp par rabta karein.
+          </p>
+          <div style="display:grid;gap:12px;">
+            <a href="https://wa.me/50366061763?text=Assalam-o-Alaikum%20IB%20Digital%20Cheap!%20Mujhe%20malomat%20chahiye." target="_blank" class="btn btn-green">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp Support: +503 6606 1763
+            </a>
+            <a href="https://wa.me/50366061763?text=Assalam-o-Alaikum%20IB%20Digital%20Cheap!%20Meri%20aik%20complaint%20hai." target="_blank" class="btn btn-primary">
+              <i class="fa-solid fa-triangle-exclamation"></i> File Complaint on WhatsApp
+            </a>
+            <a href="https://whatsapp.com/channel/0029Vb9aeAaICVfjyL17jz0L" target="_blank" class="btn btn-outline">
+              <i class="fa-solid fa-bullhorn"></i> Join Official WhatsApp Channel
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-card" onsubmit="sendComplaintWhatsApp(event)" style="display:flex;flex-direction:column;gap:12px;">
+          <h3>Quick Message / Complaint Form</h3>
+          <input type="text" id="cName" class="tool-input" placeholder="Your Name" required />
+          <select id="cType" class="tool-input">
+            <option value="General Inquiry">General Inquiry / Custom Order</option>
+            <option value="Warranty / Replacement Complaint">Warranty / Replacement Complaint</option>
+            <option value="Agency Project Quote">3D Website / Editing Project</option>
+          </select>
+          <textarea id="cMsg" rows="3" class="tool-textarea" placeholder="Write your message or complaint details..." required></textarea>
+          <button type="submit" class="btn btn-green">
+            <i class="fa-brands fa-whatsapp"></i> Send Directly to +503 6606 1763
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="font-size:1.15rem;font-weight:800;color:#fff;margin-bottom:6px;">IB <span style="color:var(--accent);">Digital Cheap</span></div>
+      <p>Verified Digital Subscriptions • Gaming Top-Ups • 3D Web Agency • ChatGPT o1 & SEO Hub</p>
+      <p style="margin-top:8px;">WhatsApp Orders & Complaints: <b>+503 6606 1763</b> • © 2026 IB Digital Cheap</p>
+    </footer>
+  </div>
+
+
+
+  <!-- =================================================================== -->
+  <!-- VIEW 2: GTA VI: VICE NEON RUSH (HEAVY 3D DRIVING & MISSION ARENA)   -->
+  <!-- =================================================================== -->
+  <div id="gtaView" class="view-section">
+    <header class="navbar">
+      <div class="brand-box" onclick="openView('portalView')">
+        <div class="brand-emblem">VI</div>
+        <div>
+          <div class="brand-title">GTA VI <span>Vice Neon Rush</span></div>
+          <div class="brand-sub" id="gtaFpsBadge">120 FPS • Lamborghini Revuelto</div>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <button class="icon-btn bgm-toggle-btn" onclick="toggleBGM()"><i class="fa-solid fa-music"></i> Music</button>
+        <button class="icon-btn" onclick="openView('portalView')"><i class="fa-solid fa-arrow-left"></i> Portal</button>
+        <button class="icon-btn" onclick="openView('storeView')"><i class="fa-solid fa-store"></i> Store</button>
+      </div>
+    </header>
+
+    <section class="container" style="padding-top:16px;">
+      <div id="gtaMissionText" style="background:rgba(255,30,66,0.14);border:1px solid var(--accent);padding:10px 14px;border-radius:10px;margin-bottom:12px;font-size:0.88rem;text-align:center;">
+        🎯 <b>MISSION 1: Vice Rain Escape</b> — 0/1200m
+      </div>
+
+      <div class="gta-hud-bar">
+        <div class="tdm-hud-box">
+          <div style="font-size:0.68rem;color:var(--cyan);font-weight:800;">SPEED</div>
+          <div id="gtaSpeedVal" style="font-size:1.35rem;font-weight:900;color:#00e5ff;">125 KM/H</div>
+        </div>
+        <div class="tdm-hud-box">
+          <div style="font-size:0.68rem;color:var(--gold);font-weight:800;">SCORE</div>
+          <div id="gtaScoreVal" style="font-size:1.35rem;font-weight:900;color:var(--gold);">0</div>
+        </div>
+        <div class="tdm-hud-box">
+          <div style="font-size:0.68rem;color:var(--green);font-weight:800;">DISTANCE / CUTS</div>
+          <div style="font-size:1.25rem;font-weight:900;"><span id="gtaDistVal">0m</span> • <span id="gtaNearVal" style="color:var(--green);">0</span></div>
+        </div>
+        <div class="tdm-hud-box">
+          <div style="font-size:0.68rem;color:var(--muted);font-weight:800;">CAR ARMOR / NITRO</div>
+          <div class="bar-track" style="height:7px;margin-top:6px;"><div id="gtaHpBar" class="bar-fill" style="width:100%;background:#00e676;"></div></div>
+          <div class="bar-track" style="height:7px;margin-top:5px;"><div id="gtaNitroBar" class="bar-fill" style="width:100%;background:#00e5ff;"></div></div>
+        </div>
+      </div>
+
+      <div class="gta-stage-wrap">
+        <canvas id="gtaCanvas" width="900" height="440"></canvas>
+        <div id="gtaOverlay" class="tdm-overlay"></div>
+      </div>
+
+      <!-- Mobile Touch / Landscape Controls -->
+      <div class="gta-touch-controls">
+        <button class="gta-steer-btn" ontouchstart="setGtaTouch('left', true)" ontouchend="setGtaTouch('left', false)" onmousedown="setGtaTouch('left', true)" onmouseup="setGtaTouch('left', false)">⬅️ LEFT</button>
+        <button class="gta-steer-btn" style="border-color:#00e5ff;color:#00e5ff;" ontouchstart="setGtaTouch('nitro', true)" ontouchend="setGtaTouch('nitro', false)" onmousedown="setGtaTouch('nitro', true)" onmouseup="setGtaTouch('nitro', false)">🔥 NITRO</button>
+        <button class="gta-steer-btn" style="border-color:#ffc400;color:#ffc400;" onclick="playGtaSFX('horn')">📢 HORN</button>
+        <button class="gta-steer-btn" ontouchstart="setGtaTouch('right', true)" ontouchend="setGtaTouch('right', false)" onmousedown="setGtaTouch('right', true)" onmouseup="setGtaTouch('right', false)">RIGHT ➡️</button>
+      </div>
+
+      <!-- Car Switcher, Weather & Leaderboard -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px;">
+        <div class="tool-box">
+          <h3><i class="fa-solid fa-car"></i> Switch Supercar & Weather</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="gta-car-btn active" onclick="selectGtaCar('lambo', this)">Lamborghini</button>
+            <button class="gta-car-btn" onclick="selectGtaCar('bmw', this)">BMW M4</button>
+            <button class="gta-car-btn" onclick="selectGtaCar('bugatti', this)">Bugatti</button>
+            <button class="gta-car-btn" onclick="selectGtaCar('hellcat', this)">Hellcat</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="gta-weather-btn active" onclick="selectGtaWeather('rain', this)">🌧️ Rain</button>
+            <button class="gta-weather-btn" onclick="selectGtaWeather('storm', this)">⛈️ Storm</button>
+            <button class="gta-weather-btn" onclick="selectGtaWeather('neon', this)">🌆 Vice Neon</button>
+          </div>
+          <button class="btn btn-primary" style="margin-top:6px;" onclick="startGtaGame()"><i class="fa-solid fa-rotate-right"></i> Restart Mission</button>
+        </div>
+
+        <div class="tool-box">
+          <h3><i class="fa-solid fa-trophy"></i> Live Top Drivers Leaderboard</h3>
+          <div id="gtaLeaderboardList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- DARAZ-STYLE BOTTOM STICKY CART BAR (STORE VIEW ONLY) -->
+  <div class="bottom-cart-bar">
+    <div class="cart-bar-info" onclick="toggleCartDrawer()">
+      <span class="cart-badge-count"><i class="fa-solid fa-cart-shopping"></i> <span id="bottomCartCount">0</span></span>
+      <div>
+        <div style="font-size:0.75rem;color:var(--muted);">Your Cart Total</div>
+        <div id="bottomCartTotal" style="font-weight:900;color:var(--green);font-size:1.05rem;">PKR 0</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-outline" style="padding:9px 14px;" onclick="toggleCartDrawer()">View Cart</button>
+      <button class="btn btn-green" style="padding:9px 16px;" onclick="checkoutCartWhatsApp()">
+        <i class="fa-brands fa-whatsapp"></i> Order Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT WORKING CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-bag-shopping" style="color:var(--accent);"></i> Your Cart</h3>
+      <button class="icon-btn" onclick="toggleCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-items" id="drawerItems"></div>
+    <div class="drawer-footer">
+      <div style="display:flex;gap:6px;">
+        <input type="text" id="couponInput" class="tool-input" placeholder="Promo Code (e.g. IB10)" style="padding:8px 10px;" />
+        <button class="btn btn-outline" style="padding:8px 12px;" onclick="applyCoupon()">Apply</button>
+      </div>
+      <div id="couponMsg" style="font-size:0.78rem;"></div>
+      <div style="display:flex;justify-content:space-between;font-size:1.05rem;font-weight:900;">
+        <span>Total Payable:</span>
+        <span id="drawerTotal" style="color:var(--green);">PKR 0</span>
+      </div>
+      <button class="btn btn-green" style="width:100%;" onclick="checkoutCartWhatsApp()">
+        <i class="fa-brands fa-whatsapp"></i> Checkout All on WhatsApp
+      </button>
+      <button class="btn btn-outline" style="width:100%;padding:8px;" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- FAST FLOATING ROUND STORE AI BOT (STORE VIEW ONLY) -->
+  <button class="ai-bot-fab" onclick="toggleAIBot()" title="Chat with IB AI Bot">
+    <i class="fa-solid fa-robot"></i>
+  </button>
+
+  <div class="ai-chat-window" id="aiChatWindow">
+    <div class="ai-chat-header">
+      <span><i class="fa-solid fa-robot"></i> IB AI Assistant (Fast)</span>
+      <button onclick="toggleAIBot()" style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="ai-chat-body" id="aiChatBody">
+      <div class="bot-msg">
+        Assalam-o-Alaikum! 👋 Main <b>IB Digital Cheap AI Bot</b> hoon. Neeche button dabayein ya kisi bhi app ka naam likhein — main foran rate aur Buy link de doon ga!
+      </div>
+    </div>
+    <div class="ai-quick-chips">
+      <button class="chip-btn" onclick="handleBotQuery('CapCut')">CapCut Rate</button>
+      <button class="chip-btn" onclick="handleBotQuery('ChatGPT')">ChatGPT Rate</button>
+      <button class="chip-btn" onclick="handleBotQuery('Gemini')">Gemini Rate</button>
+      <button class="chip-btn" onclick="handleBotQuery('PUBG')">PUBG UC</button>
+      <button class="chip-btn" onclick="handleBotQuery('Free Fire')">Free Fire</button>
+      <button class="chip-btn" onclick="handleBotQuery('How to order')">How to Buy?</button>
+      <button class="chip-btn" onclick="handleBotQuery('Complaint')">Complaint</button>
+      <button class="chip-btn" onclick="handleBotQuery('Funny Joke')">😂 Joke</button>
+      <button class="chip-btn" onclick="handleBotQuery('Study Tip')">📚 Study</button>
+      <button class="chip-btn" onclick="handleBotQuery('Channel')">WA Channel</button>
+    </div>
+    <div class="ai-chat-input-row">
+      <input type="text" id="aiChatInput" placeholder="Ask about any app or price..." onkeydown="if(event.key==='Enter') handleBotQuery()" />
+      <button class="btn btn-primary" style="padding:8px 12px;" onclick="handleBotQuery()">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="live-toast" id="liveToast">
+    <i class="fa-solid fa-circle-check" style="color:var(--green);font-size:1.1rem;"></i>
+    <span id="liveToastText">Live verified orders active!</span>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="products.js"></script>
+  <script src="gta6.js"></script>
+  <script src="app.js"></script>
+  <!-- Vercel Web Analytics (Works automatically once Enabled in Vercel Dashboard) -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
+
